@@ -115,4 +115,1128 @@
           ✨ 1개월 무료 체험
         </button>
         <button id="switch-user-btn"
-          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-800 transition">
+          <span id="header-user-name">게스트</span>
+          <span class="text-slate-400">▾</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 3. 메인 작업 영역 ==================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+
+    <!-- 3-1. 3초 실시간 작업 기록 바 -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 no-print">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <h2 class="font-bold text-sm sm:text-base text-slate-900" data-i18n="liveLogTitle">실시간 활동 기록</h2>
+          <span class="text-xs text-slate-400" data-i18n="liveLogSub">날짜별로 쌓고, 같은 카테고리끼리 자동 묶음 정리됩니다</span>
+        </div>
+        <span id="save-indicator" class="text-xs font-medium text-emerald-600 opacity-0 transition-opacity" data-i18n="savedMsg">✓ 저장 완료</span>
+      </div>
+
+      <form id="quick-log-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+        <div class="sm:col-span-3">
+          <input type="text" id="input-project" list="project-datalist" required
+            data-i18n-placeholder="phProject" placeholder="프로젝트명 (예: 멋사 해커톤)"
+            class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <datalist id="project-datalist"></datalist>
+        </div>
+
+        <div class="sm:col-span-2">
+          <select id="input-category"
+            class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </select>
+        </div>
+
+        <div class="sm:col-span-2">
+          <input type="date" id="input-date" required
+            class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+
+        <div class="sm:col-span-4">
+          <input type="text" id="input-memo" required
+            data-i18n-placeholder="phMemo" placeholder="오늘 한 작업과 결과를 한 줄로 기록하세요"
+            class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+
+        <div class="sm:col-span-1">
+          <button type="submit" data-i18n="btnRecord"
+            class="w-full h-full py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white font-bold text-sm transition">
+            기록
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 모바일 전용 탭 전환 -->
+    <div class="flex lg:hidden bg-slate-200/70 p-1 rounded-xl no-print">
+      <button type="button" id="mobile-tab-records" data-i18n="tabRecords"
+        class="flex-1 py-2 rounded-lg bg-white text-slate-900 font-bold text-xs shadow-sm">
+        카테고리별 기록 모아보기
+      </button>
+      <button type="button" id="mobile-tab-portfolio" data-i18n="tabPortfolio"
+        class="flex-1 py-2 rounded-lg text-slate-600 font-semibold text-xs">
+        포트폴리오 미리보기 · 다운로드
+      </button>
+    </div>
+
+    <!-- 3-2. 하단 2단 작업 공간 -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- 좌측: 카테고리별 자동 묶음 & 기간별 기록 목록 -->
+      <section id="records-panel" class="lg:col-span-6 space-y-4 no-print">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-extrabold text-base text-slate-900" data-i18n="groupedHeading">카테고리별 묶음 정리</h3>
+          <div id="category-filter-pills" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div id="grouped-records-container" class="space-y-4"></div>
+      </section>
+
+      <!-- 우측: 프로젝트/카테고리 포트폴리오 시트 & 다운로드 -->
+      <section id="portfolio-panel" class="hidden lg:block lg:col-span-6 space-y-3">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-2 no-print">
+          <div class="flex items-center gap-2 flex-1 min-w-[200px]">
+            <label for="portfolio-target-select" class="text-xs font-bold text-slate-600 whitespace-nowrap" data-i18n="outputTarget">출력 대상:</label>
+            <select id="portfolio-target-select"
+              class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            </select>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" id="btn-download-pdf" data-i18n="btnPdf"
+              class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+              PDF 저장
+            </button>
+            <button type="button" id="btn-download-md" data-i18n="btnMd"
+              class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
+              .md 다운
+            </button>
+            <button type="button" id="btn-download-txt" data-i18n="btnTxt"
+              class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
+              .txt 다운
+            </button>
+            <button type="button" id="btn-copy-portfolio" data-i18n="btnCopy"
+              class="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
+              복사
+            </button>
+          </div>
+        </div>
+
+        <article id="portfolio-print-area" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6"></article>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ==================== 4. 1개월 무료 체험 결제창 모달 ==================== -->
+  <div id="billing-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-300" data-i18n="proSubLabel">Careerlog PRO 멤버십</span>
+          <h3 class="font-extrabold text-lg" data-i18n="proModalTitle">첫 1개월 무료 체험 시작</h3>
+        </div>
+        <button type="button" id="close-billing-btn" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <div class="p-3.5 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold text-indigo-900" data-i18n="todayCharge">오늘 결제 금액</p>
+            <p class="text-[11px] text-indigo-700 mt-0.5" data-i18n="trialNotice">30일 무료 체험 후 월 4,900원 자동결제 (언제든 해지 가능)</p>
+          </div>
+          <span class="text-xl font-extrabold text-indigo-700" data-i18n="zeroWon">0원</span>
+        </div>
+
+        <form id="billing-form" class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="cardNumLabel">카드 번호 (빌링키 등록용)</label>
+            <input type="text" id="card-number" required maxlength="19" placeholder="0000 - 0000 - 0000 - 0000"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="cardExpLabel">유효기간 (MM/YY)</label>
+              <input type="text" id="card-expiry" required maxlength="5" placeholder="08/29"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="cardBirthLabel">생년월일 6자리</label>
+              <input type="text" id="card-birth" required maxlength="6" placeholder="030512"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+          </div>
+          <label class="flex items-start gap-2 text-xs text-slate-600 pt-1">
+            <input type="checkbox" required checked class="mt-0.5 rounded border-slate-300 text-indigo-600" />
+            <span data-i18n="billingAgree">[필수] 1개월 무료 체험 기간 종료 후 등록된 카드로 정기결제가 진행됨에 동의합니다.</span>
+          </label>
+          <button type="submit" data-i18n="btnStartTrial"
+            class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition">
+            0원으로 1개월 무료 체험 시작하기
+          </button>
+        </form>
+
+        <div id="trial-active-box" class="hidden pt-3 border-t border-slate-100 text-center space-y-2">
+          <p class="text-xs font-bold text-emerald-700" data-i18n="trialActiveMsg">현재 PRO 무료 체험(D-30) 이용 중입니다.</p>
+          <button type="button" id="cancel-trial-btn" data-i18n="btnCancelTrial" class="text-xs text-slate-400 hover:text-rose-600 underline">
+            구독 해지하기
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. 체험 사용자 데이터 리포트 모달 ==================== -->
+  <div id="analytics-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-base text-slate-900" data-i18n="analyticsTitle">📊 무료 체험 사용자 행동 데이터 리포트</h3>
+          <p class="text-xs text-slate-500" data-i18n="analyticsSub">결제창 등록 유저의 실제 활동 기록 및 포트폴리오 전환 지표</p>
+        </div>
+        <button type="button" id="close-analytics-btn" class="text-slate-400 hover:text-slate-800 text-xl leading-none">&times;</button>
+      </div>
+      <div id="analytics-content" class="p-6 space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 6. JavaScript 다국어 & 애플리케이션 로직 ==================== -->
+  <script>
+    const CATEGORY_KEYS = ['club', 'contest', 'intern', 'team', 'external'];
+
+    const I18N = {
+      ko: {
+        brandTitle: '커리어로그',
+        univBadge: '대학생 전용',
+        loginHeadline: '오늘 한 활동을 3초 만에 기록하고,<br/>포트폴리오로 바로 다운받으세요.',
+        loginSub: '이메일·전화번호 인증 없이 이름과 전공만 입력하면 바로 시작할 수 있습니다.',
+        labelName: '이름 또는 닉네임 *',
+        phName: '예: 김민수',
+        labelUniv: '대학교',
+        phUniv: '예: 한국대학교',
+        labelMajor: '전공 / 학년',
+        phMajor: '예: 경영학과 3학년',
+        btnStart: '바로 시작하기',
+        btnDemo: '샘플 데이터로 바로 둘러보기 (김민수 · 소프트웨어학과 3학년)',
+        recentAccounts: '최근 접속 계정으로 빠른 전환',
+        freePlan: '무료 플랜',
+        proTrialBadge: 'PRO 체험중 (D-30)',
+        btnAnalytics: '📊 체험 데이터',
+        btnTrialNav: '✨ 1개월 무료 체험',
+        btnTrialManage: '✓ PRO 체험 관리',
+        liveLogTitle: '실시간 활동 기록',
+        liveLogSub: '날짜별로 쌓고, 같은 카테고리끼리 자동 묶음 정리됩니다',
+        savedMsg: '✓ 저장 완료',
+        phProject: '프로젝트명 (예: 멋사 해커톤)',
+        phMemo: '오늘 한 작업과 결과를 한 줄로 기록하세요',
+        btnRecord: '기록',
+        tabRecords: '카테고리별 기록 모아보기',
+        tabPortfolio: '포트폴리오 미리보기 · 다운로드',
+        groupedHeading: '카테고리별 묶음 정리',
+        filterAll: '전체',
+        outputTarget: '출력 대상:',
+        btnPdf: 'PDF 저장',
+        btnMd: '.md 다운',
+        btnTxt: '.txt 다운',
+        btnCopy: '복사',
+        proSubLabel: 'Careerlog PRO 멤버십',
+        proModalTitle: '첫 1개월 무료 체험 시작',
+        todayCharge: '오늘 결제 금액',
+        trialNotice: '30일 무료 체험 후 월 4,900원 자동결제 (언제든 해지 가능)',
+        zeroWon: '0원',
+        cardNumLabel: '카드 번호 (빌링키 등록용)',
+        cardExpLabel: '유효기간 (MM/YY)',
+        cardBirthLabel: '생년월일 6자리',
+        billingAgree: '[필수] 1개월 무료 체험 기간 종료 후 등록된 카드로 정기결제가 진행됨에 동의합니다.',
+        btnStartTrial: '0원으로 1개월 무료 체험 시작하기',
+        trialActiveMsg: '현재 PRO 무료 체험(D-30) 이용 중입니다.',
+        btnCancelTrial: '구독 해지하기',
+        analyticsTitle: '📊 무료 체험 사용자 행동 데이터 리포트',
+        analyticsSub: '결제창 등록 유저의 실제 활동 기록 및 포트폴리오 전환 지표',
+        emptyLogsTitle: '아직 기록된 활동이 없습니다',
+        emptyLogsSub: '위 입력창에서 오늘 한 동아리·공모전·프로젝트 작업을 한 줄로 남겨보세요.',
+        emptyCatMsg: '카테고리에 기록된 활동이 없습니다.',
+        periodLabel: '활동 기간',
+        countUnit: '회 기록',
+        viewPortfolioBtn: '포트폴리오 보기 →',
+        totalPeriodLabel: '전체 기간',
+        exportCatBtn: '카테고리 묶음 출력',
+        allPortfolioOption: '전체 활동 통합 포트폴리오',
+        optGroupProject: '프로젝트별 포트폴리오',
+        optGroupCategory: '카테고리별 묶음 포트폴리오',
+        emptyPortfolioDoc: '기록을 1개 이상 추가하면 자동으로 포트폴리오 문서가 완성됩니다.',
+        statProjects: '포함 프로젝트',
+        statLogs: '누적 작업 로그',
+        statPeriod: '전체 수행 기간',
+        copiedAlert: '포트폴리오 내용이 클립보드에 복사되었습니다.',
+        trialStartedAlert: '결제 수단이 등록되었습니다. 오늘부터 30일간 무료로 PRO 기능을 이용할 수 있습니다.',
+        trialCanceledAlert: '무료 체험 자동결제가 해지되었습니다.',
+        categories: {
+          club: '동아리/학회',
+          contest: '공모전/해커톤',
+          intern: '인턴/현장실습',
+          team: '전공/팀프로젝트',
+          external: '대외활동/봉사'
+        }
+      },
+      en: {
+        brandTitle: 'Careerlog',
+        univBadge: 'For University Students',
+        loginHeadline: 'Log your daily campus work in 3 seconds,<br/>and download a clean portfolio anytime.',
+        loginSub: 'No email or phone verification required. Just enter your name and major to start.',
+        labelName: 'Name or Nickname *',
+        phName: 'e.g. Minsu Kim',
+        labelUniv: 'University',
+        phUniv: 'e.g. Hankuk University',
+        labelMajor: 'Major / Year',
+        phMajor: 'e.g. Business Admin, Junior',
+        btnStart: 'Start Now',
+        btnDemo: 'Explore with Sample Data (Minsu Kim · Computer Science)',
+        recentAccounts: 'Quick Switch Recent Accounts',
+        freePlan: 'FREE',
+        proTrialBadge: 'PRO Trial (D-30)',
+        btnAnalytics: '📊 Trial Analytics',
+        btnTrialNav: '✨ 1-Month Free Trial',
+        btnTrialManage: '✓ Manage PRO Trial',
+        liveLogTitle: 'Live Activity Log',
+        liveLogSub: 'Logs are saved by date and automatically grouped by category',
+        savedMsg: '✓ Saved',
+        phProject: 'Project name (e.g. Campus Hackathon)',
+        phMemo: 'Write what you worked on and achieved today in one line',
+        btnRecord: 'Log',
+        tabRecords: 'Grouped Records',
+        tabPortfolio: 'Portfolio Preview & Download',
+        groupedHeading: 'Grouped by Category',
+        filterAll: 'All',
+        outputTarget: 'Target:',
+        btnPdf: 'Save PDF',
+        btnMd: '.md File',
+        btnTxt: '.txt File',
+        btnCopy: 'Copy',
+        proSubLabel: 'Careerlog PRO Membership',
+        proModalTitle: 'Start Your 1-Month Free Trial',
+        todayCharge: 'Due Today',
+        trialNotice: '₩4,900/mo billed after 30-day free trial (cancel anytime)',
+        zeroWon: '₩0',
+        cardNumLabel: 'Card Number (Billing Registration)',
+        cardExpLabel: 'Expiry (MM/YY)',
+        cardBirthLabel: 'Date of Birth (YYMMDD)',
+        billingAgree: '[Required] I agree to automatic monthly billing after the 1-month free trial ends.',
+        btnStartTrial: 'Start 1-Month Free Trial for ₩0',
+        trialActiveMsg: 'Your PRO Free Trial (D-30) is currently active.',
+        btnCancelTrial: 'Cancel Subscription',
+        analyticsTitle: '📊 Free Trial User Behavior Report',
+        analyticsSub: 'Real activity logs and portfolio export metrics from trial users',
+        emptyLogsTitle: 'No activity logs yet',
+        emptyLogsSub: 'Add a quick one-line note above for your club, contest, or team project.',
+        emptyCatMsg: 'No logs recorded in this category.',
+        periodLabel: 'Period',
+        countUnit: 'logs',
+        viewPortfolioBtn: 'View Portfolio →',
+        totalPeriodLabel: 'Total Period',
+        exportCatBtn: 'Export Category',
+        allPortfolioOption: 'All Activities Master Portfolio',
+        optGroupProject: 'By Project',
+        optGroupCategory: 'By Category',
+        emptyPortfolioDoc: 'Add at least one activity log to automatically generate your portfolio.',
+        statProjects: 'Projects',
+        statLogs: 'Total Logs',
+        statPeriod: 'Active Period',
+        copiedAlert: 'Portfolio text copied to clipboard.',
+        trialStartedAlert: 'Payment method registered. Enjoy 30 days of Careerlog PRO for free!',
+        trialCanceledAlert: 'Your free trial auto-renewal has been canceled.',
+        categories: {
+          club: 'Club / Society',
+          contest: 'Contest / Hackathon',
+          intern: 'Internship',
+          team: 'Team Project',
+          external: 'Extracurricular / Volunteer'
+        }
+      }
+    };
+
+    const STORAGE_KEY_USERS = 'careerlog_users_v2';
+    const STORAGE_KEY_CURRENT = 'careerlog_current_user_v2';
+    const STORAGE_KEY_LANG = 'careerlog_lang_v2';
+
+    let currentLang = localStorage.getItem(STORAGE_KEY_LANG) || 'ko';
+    let currentUser = null;
+    let selectedCategoryFilter = 'ALL';
+    let selectedPortfolioTarget = 'ALL';
+
+    function t(key) {
+      return I18N[currentLang][key] || key;
+    }
+
+    function getCategoryLabel(catKey) {
+      // 구버전 한글 문자열 데이터 호환
+      const legacyMap = {
+        '동아리/학회': 'club',
+        '공모전/해커톤': 'contest',
+        '인턴/현장실습': 'intern',
+        '전공/팀프로젝트': 'team',
+        '대외활동/봉사': 'external'
+      };
+      const normalized = legacyMap[catKey] || catKey;
+      return I18N[currentLang].categories[normalized] || catKey;
+    }
+
+    function normalizeCategoryKey(cat) {
+      const legacyMap = {
+        '동아리/학회': 'club',
+        '공모전/해커톤': 'contest',
+        '인턴/현장실습': 'intern',
+        '전공/팀프로젝트': 'team',
+        '대외활동/봉사': 'external'
+      };
+      return legacyMap[cat] || cat;
+    }
+
+    window.toggleLanguage = function() {
+      currentLang = currentLang === 'ko' ? 'en' : 'ko';
+      localStorage.setItem(STORAGE_KEY_LANG, currentLang);
+      document.documentElement.lang = currentLang;
+      applyStaticTranslations();
+      renderRecentAccounts();
+      if (currentUser) renderAll();
+    };
+
+    function applyStaticTranslations() {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        el.innerHTML = t(key);
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        el.setAttribute('placeholder', t(key));
+      });
+      document.querySelectorAll('.lang-toggle-label').forEach(el => {
+        el.textContent = currentLang === 'ko' ? 'EN' : '한국어';
+      });
+
+      const catSelect = document.getElementById('input-category');
+      const prevVal = catSelect.value || 'club';
+      catSelect.innerHTML = CATEGORY_KEYS.map(k =>
+        `<option value="${k}">${getCategoryLabel(k)}</option>`
+      ).join('');
+      catSelect.value = CATEGORY_KEYS.includes(prevVal) ? prevVal : 'club';
+    }
+
+    function getTodayStr() {
+      const d = new Date();
+      const offset = d.getTimezoneOffset() * 60000;
+      return new Date(d.getTime() - offset).toISOString().split('T')[0];
+    }
+
+    function createDemoLogs() {
+      return [
+        {
+          id: 'log-1',
+          project: 'IT 창업동아리 캡스톤',
+          category: 'club',
+          date: '2026-09-05',
+          memo: '대학생 팀빌딩 불편점 인터뷰 15명 진행 및 핵심 문제 정의'
+        },
+        {
+          id: 'log-2',
+          project: 'IT 창업동아리 캡스톤',
+          category: 'club',
+          date: '2026-10-12',
+          memo: 'MVP 프로토타입 제작 및 교내 베타 테스터 42명 확보'
+        },
+        {
+          id: 'log-3',
+          project: 'IT 창업동아리 캡스톤',
+          category: 'club',
+          date: '2026-11-20',
+          memo: '최종 데모데이 발표 진행 및 우수팀 선정'
+        },
+        {
+          id: 'log-4',
+          project: '전국 대학생 AI 해커톤',
+          category: 'contest',
+          date: '2026-10-24',
+          memo: '백엔드 API 및 실시간 요약 프롬프트 파이프라인 24시간 내 구현'
+        },
+        {
+          id: 'log-5',
+          project: '전국 대학생 AI 해커톤',
+          category: 'contest',
+          date: '2026-10-25',
+          memo: '발표 자료 구성 및 시연 진행으로 장려상 수상'
+        },
+        {
+          id: 'log-6',
+          project: '데이터베이스 설계 팀플',
+          category: 'team',
+          date: '2026-11-03',
+          memo: 'ERD 정규화 설계 및 쿼리 응답 속도 35% 개선'
+        }
+      ];
+    }
+
+    function loadAllUsers() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY_USERS)) || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveAllUsers(users) {
+      localStorage.setItem(STORAGE_KEY_USERS, JSON.stringify(users));
+    }
+
+    function saveCurrentUserData() {
+      if (!currentUser) return;
+      const users = loadAllUsers();
+      users[currentUser.id] = currentUser;
+      saveAllUsers(users);
+      localStorage.setItem(STORAGE_KEY_CURRENT, currentUser.id);
+    }
+
+    function loginUser({ name, univ, major, isDemo = false }) {
+      const cleanName = name.trim();
+      const userId = isDemo ? 'demo_student' : 'user_' + cleanName.toLowerCase().replace(/\s+/g, '_');
+      const users = loadAllUsers();
+
+      if (!users[userId]) {
+        users[userId] = {
+          id: userId,
+          name: cleanName,
+          univ: univ.trim() || (currentLang === 'ko' ? '한국대학교' : 'Hankuk University'),
+          major: major.trim() || (currentLang === 'ko' ? '전공 미입력' : 'Undeclared'),
+          isTrialing: false,
+          trialStartDate: null,
+          downloadCount: 0,
+          logs: isDemo ? createDemoLogs() : []
+        };
+      } else {
+        if (univ.trim()) users[userId].univ = univ.trim();
+        if (major.trim()) users[userId].major = major.trim();
+      }
+
+      currentUser = users[userId];
+      saveAllUsers(users);
+      localStorage.setItem(STORAGE_KEY_CURRENT, currentUser.id);
+
+      document.getElementById('login-screen').classList.add('hidden');
+      renderAll();
+    }
+
+    function renderRecentAccounts() {
+      const users = loadAllUsers();
+      const userList = Object.values(users);
+      const box = document.getElementById('recent-accounts-box');
+      const listEl = document.getElementById('recent-accounts-list');
+
+      if (userList.length === 0) {
+        box.classList.add('hidden');
+        return;
+      }
+      box.classList.remove('hidden');
+      listEl.innerHTML = userList.map(u => `
+        <button type="button" onclick="quickSwitchAccount('${u.id}')"
+          class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-xs font-semibold text-slate-700 transition">
+          ${escapeHtml(u.name)} (${escapeHtml(u.univ)})
+        </button>
+      `).join('');
+    }
+
+    window.quickSwitchAccount = function(userId) {
+      const users = loadAllUsers();
+      if (users[userId]) {
+        currentUser = users[userId];
+        localStorage.setItem(STORAGE_KEY_CURRENT, currentUser.id);
+        document.getElementById('login-screen').classList.add('hidden');
+        renderAll();
+      }
+    };
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getPeriodText(logs) {
+      if (!logs || logs.length === 0) return '-';
+      const dates = logs.map(l => l.date).sort();
+      const start = dates[0].replace(/-/g, '.');
+      const end = dates[dates.length - 1].replace(/-/g, '.');
+      return start === end ? start : `${start} ~ ${end}`;
+    }
+
+    function renderAll() {
+      if (!currentUser) return;
+
+      document.getElementById('header-user-name').textContent = currentUser.name;
+      const planBadge = document.getElementById('plan-badge');
+      const billingBtn = document.getElementById('open-billing-btn');
+      if (currentUser.isTrialing) {
+        planBadge.textContent = t('proTrialBadge');
+        planBadge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
+        billingBtn.textContent = t('btnTrialManage');
+        billingBtn.className = 'inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition';
+      } else {
+        planBadge.textContent = t('freePlan');
+        planBadge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600';
+        billingBtn.textContent = t('btnTrialNav');
+        billingBtn.className = 'inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition';
+      }
+
+      const uniqueProjects = [...new Set(currentUser.logs.map(l => l.project))];
+      document.getElementById('project-datalist').innerHTML = uniqueProjects
+        .map(p => `<option value="${escapeHtml(p)}">`)
+        .join('');
+
+      renderCategoryFilterPills();
+      renderGroupedRecords();
+      renderPortfolioTargetSelect();
+      renderPortfolioDocument();
+    }
+
+    function renderCategoryFilterPills() {
+      const container = document.getElementById('category-filter-pills');
+      const tabs = ['ALL', ...CATEGORY_KEYS];
+      container.innerHTML = tabs.map(catKey => {
+        const active = selectedCategoryFilter === catKey;
+        const label = catKey === 'ALL' ? t('filterAll') : getCategoryLabel(catKey);
+        return `
+          <button type="button" onclick="setCategoryFilter('${catKey}')"
+            class="px-2.5 py-1 rounded-full text-xs font-semibold transition ${
+              active ? 'bg-slate-900 text-white' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100'
+            }">
+            ${escapeHtml(label)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    window.setCategoryFilter = function(catKey) {
+      selectedCategoryFilter = catKey;
+      renderCategoryFilterPills();
+      renderGroupedRecords();
+    };
+
+    function renderGroupedRecords() {
+      const container = document.getElementById('grouped-records-container');
+      const logs = currentUser.logs.map(l => ({ ...l, category: normalizeCategoryKey(l.category) }));
+
+      if (logs.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center space-y-2">
+            <p class="font-bold text-slate-700 text-sm">${t('emptyLogsTitle')}</p>
+            <p class="text-xs text-slate-500">${t('emptyLogsSub')}</p>
+          </div>
+        `;
+        return;
+      }
+
+      const targetCategories = selectedCategoryFilter === 'ALL'
+        ? CATEGORY_KEYS.filter(k => logs.some(l => l.category === k))
+        : [selectedCategoryFilter];
+
+      container.innerHTML = targetCategories.map(catKey => {
+        const catLabel = getCategoryLabel(catKey);
+        const catLogs = logs.filter(l => l.category === catKey);
+        if (catLogs.length === 0) {
+          return `
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-xs text-slate-500">
+              '${escapeHtml(catLabel)}' ${t('emptyCatMsg')}
+            </div>
+          `;
+        }
+
+        const byProject = {};
+        catLogs.forEach(item => {
+          if (!byProject[item.project]) byProject[item.project] = [];
+          byProject[item.project].push(item);
+        });
+
+        const projectCardsHtml = Object.entries(byProject).map(([projName, projLogs]) => {
+          projLogs.sort((a, b) => a.date.localeCompare(b.date));
+          const period = getPeriodText(projLogs);
+
+          const itemsHtml = projLogs.map(entry => `
+            <li class="flex items-start justify-between gap-2 py-2 border-t border-slate-100 first:border-t-0 group">
+              <div class="flex items-start gap-2.5 text-xs">
+                <span class="font-mono font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded shrink-0">
+                  ${entry.date.slice(5).replace('-', '.')}
+                </span>
+                <span class="text-slate-700 leading-relaxed">${escapeHtml(entry.memo)}</span>
+              </div>
+              <button type="button" onclick="deleteLogEntry('${entry.id}')"
+                class="text-slate-300 hover:text-rose-500 text-xs px-1 opacity-0 group-hover:opacity-100 transition">
+                ✕
+              </button>
+            </li>
+          `).join('');
+
+          return `
+            <div class="rounded-xl bg-slate-50/80 border border-slate-200/80 p-3.5 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h4 class="font-bold text-sm text-slate-900">${escapeHtml(projName)}</h4>
+                  <p class="text-[11px] font-medium text-slate-500">${t('periodLabel')}: ${period} · ${projLogs.length}${t('countUnit')}</p>
+                </div>
+                <button type="button" onclick="selectPortfolioForProject('${escapeHtml(projName)}')"
+                  class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-indigo-400 hover:text-indigo-600 text-[11px] font-bold text-slate-700 transition">
+                  ${t('viewPortfolioBtn')}
+                </button>
+              </div>
+              <ul class="pt-1">${itemsHtml}</ul>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold">${escapeHtml(catLabel)}</span>
+                <span class="text-xs font-semibold text-slate-500">${t('totalPeriodLabel')} ${getPeriodText(catLogs)}</span>
+              </div>
+              <button type="button" onclick="selectPortfolioForCategory('${catKey}')"
+                class="text-xs font-bold text-indigo-600 hover:underline">
+                ${t('exportCatBtn')}
+              </button>
+            </div>
+            <div class="space-y-3">${projectCardsHtml}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.deleteLogEntry = function(id) {
+      currentUser.logs = currentUser.logs.filter(l => l.id !== id);
+      saveCurrentUserData();
+      renderAll();
+    };
+
+    window.selectPortfolioForProject = function(projName) {
+      selectedPortfolioTarget = 'PROJ::' + projName;
+      renderPortfolioTargetSelect();
+      renderPortfolioDocument();
+      switchMobileTab('portfolio');
+    };
+
+    window.selectPortfolioForCategory = function(catKey) {
+      selectedPortfolioTarget = 'CAT::' + catKey;
+      renderPortfolioTargetSelect();
+      renderPortfolioDocument();
+      switchMobileTab('portfolio');
+    };
+
+    function renderPortfolioTargetSelect() {
+      const select = document.getElementById('portfolio-target-select');
+      const logs = currentUser.logs.map(l => ({ ...l, category: normalizeCategoryKey(l.category) }));
+      const projects = [...new Set(logs.map(l => l.project))];
+      const usedCats = CATEGORY_KEYS.filter(k => logs.some(l => l.category === k));
+
+      let options = `<option value="ALL">${t('allPortfolioOption')} (${logs.length})</option>`;
+      if (projects.length > 0) {
+        options += `<optgroup label="${t('optGroupProject')}">` +
+          projects.map(p => `<option value="PROJ::${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('') +
+          `</optgroup>`;
+      }
+      if (usedCats.length > 0) {
+        options += `<optgroup label="${t('optGroupCategory')}">` +
+          usedCats.map(k => `<option value="CAT::${k}">${escapeHtml(getCategoryLabel(k))}</option>`).join('') +
+          `</optgroup>`;
+      }
+
+      select.innerHTML = options;
+      const validValues = ['ALL', ...projects.map(p => 'PROJ::' + p), ...usedCats.map(k => 'CAT::' + k)];
+      if (!validValues.includes(selectedPortfolioTarget)) {
+        selectedPortfolioTarget = 'ALL';
+      }
+      select.value = selectedPortfolioTarget;
+    }
+
+    function getFilteredLogsForPortfolio() {
+      const logs = currentUser.logs
+        .map(l => ({ ...l, category: normalizeCategoryKey(l.category) }))
+        .sort((a, b) => a.date.localeCompare(b.date));
+
+      if (selectedPortfolioTarget.startsWith('PROJ::')) {
+        const name = selectedPortfolioTarget.replace('PROJ::', '');
+        return {
+          title: currentLang === 'ko' ? `${name} — 프로젝트 포트폴리오` : `${name} — Project Portfolio`,
+          subtitle: currentLang === 'ko' ? '프로젝트 단위 실행 타임라인 및 핵심 성과 요약' : 'Project execution timeline and key achievements',
+          logs: logs.filter(l => l.project === name)
+        };
+      }
+      if (selectedPortfolioTarget.startsWith('CAT::')) {
+        const catKey = selectedPortfolioTarget.replace('CAT::', '');
+        const catLabel = getCategoryLabel(catKey);
+        return {
+          title: currentLang === 'ko' ? `${catLabel} 활동 포트폴리오` : `${catLabel} Portfolio`,
+          subtitle: currentLang === 'ko' ? `동일 카테고리(${catLabel}) 누적 경험 통합 정리` : `Consolidated logs under ${catLabel}`,
+          logs: logs.filter(l => l.category === catKey)
+        };
+      }
+      return {
+        title: currentLang === 'ko' ? `${currentUser.name} 대학 활동 포트폴리오` : `${currentUser.name} — University Portfolio`,
+        subtitle: currentLang === 'ko' ? '실시간 누적 경험 기반 역량 및 프로젝트 아카이브' : 'Verified chronological archive of campus projects & activities',
+        logs
+      };
+    }
+
+    function renderPortfolioDocument() {
+      const area = document.getElementById('portfolio-print-area');
+      const { title, subtitle, logs } = getFilteredLogsForPortfolio();
+
+      if (logs.length === 0) {
+        area.innerHTML = `
+          <div class="py-16 text-center text-slate-400 text-sm">
+            ${t('emptyPortfolioDoc')}
+          </div>
+        `;
+        return;
+      }
+
+      const groupedByProject = {};
+      logs.forEach(l => {
+        const key = `${l.category}__${l.project}`;
+        if (!groupedByProject[key]) {
+          groupedByProject[key] = { category: l.category, project: l.project, items: [] };
+        }
+        groupedByProject[key].items.push(l);
+      });
+
+      const sectionsHtml = Object.values(groupedByProject).map(group => {
+        const period = getPeriodText(group.items);
+        const catLabel = getCategoryLabel(group.category);
+        const bulletList = group.items.map(item => `
+          <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
+            <span class="font-mono text-xs font-semibold text-slate-500 shrink-0 mt-0.5">${item.date.replace(/-/g, '.')}</span>
+            <span>${escapeHtml(item.memo)}</span>
+          </li>
+        `).join('');
+
+        return `
+          <div class="border-l-2 border-indigo-600 pl-4 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-1">
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">${escapeHtml(catLabel)}</span>
+                <h4 class="font-extrabold text-base text-slate-900">${escapeHtml(group.project)}</h4>
+              </div>
+              <span class="text-xs font-semibold text-slate-500">${period} (${group.items.length})</span>
+            </div>
+            <ul class="space-y-1.5 pt-1">${bulletList}</ul>
+          </div>
+        `;
+      }).join('');
+
+      area.innerHTML = `
+        <div class="border-b border-slate-200 pb-5 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="text-xs font-bold text-indigo-600 uppercase tracking-wider mb-1">CAREERLOG PORTFOLIO</p>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">${escapeHtml(title)}</h2>
+            <p class="text-xs text-slate-500 mt-1">${escapeHtml(subtitle)}</p>
+          </div>
+          <div class="text-right text-xs text-slate-600 space-y-0.5">
+            <p class="font-bold text-slate-900 text-sm">${escapeHtml(currentUser.name)}</p>
+            <p>${escapeHtml(currentUser.univ)} · ${escapeHtml(currentUser.major)}</p>
+            <p class="text-slate-400">${t('totalPeriodLabel')}: ${getPeriodText(logs)}</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 bg-slate-50 rounded-xl p-3.5 text-center">
+          <div>
+            <p class="text-[11px] text-slate-500">${t('statProjects')}</p>
+            <p class="font-extrabold text-base text-slate-900">${Object.keys(groupedByProject).length}</p>
+          </div>
+          <div>
+            <p class="text-[11px] text-slate-500">${t('statLogs')}</p>
+            <p class="font-extrabold text-base text-indigo-600">${logs.length}</p>
+          </div>
+          <div>
+            <p class="text-[11px] text-slate-500">${t('statPeriod')}</p>
+            <p class="font-extrabold text-xs sm:text-sm text-slate-900 mt-0.5">${getPeriodText(logs)}</p>
+          </div>
+        </div>
+
+        <div class="space-y-6">
+          ${sectionsHtml}
+        </div>
+      `;
+    }
+
+    function buildPortfolioPlainText(isMarkdown) {
+      const { title, logs } = getFilteredLogsForPortfolio();
+      const lines = [];
+      if (isMarkdown) {
+        lines.push(`# ${title}`);
+        lines.push(`- **${currentLang === 'ko' ? '작성자' : 'Author'}**: ${currentUser.name} (${currentUser.univ} ${currentUser.major})`);
+        lines.push(`- **${t('totalPeriodLabel')}**: ${getPeriodText(logs)} (${logs.length})`);
+        lines.push('');
+      } else {
+        lines.push(`[${title}]`);
+        lines.push(`${currentUser.name} (${currentUser.univ} · ${currentUser.major})`);
+        lines.push(`${t('totalPeriodLabel')}: ${getPeriodText(logs)} (${logs.length})`);
+        lines.push('====================================');
+        lines.push('');
+      }
+
+      const grouped = {};
+      logs.forEach(l => {
+        const key = `${l.category}__${l.project}`;
+        if (!grouped[key]) grouped[key] = { category: l.category, project: l.project, items: [] };
+        grouped[key].items.push(l);
+      });
+
+      Object.values(grouped).forEach(g => {
+        const period = getPeriodText(g.items);
+        const catLabel = getCategoryLabel(g.category);
+        if (isMarkdown) {
+          lines.push(`## [${catLabel}] ${g.project} (${period})`);
+          g.items.forEach(i => lines.push(`- **${i.date}**: ${i.memo}`));
+          lines.push('');
+        } else {
+          lines.push(`■ [${catLabel}] ${g.project} (${period})`);
+          g.items.forEach(i => lines.push(`  - ${i.date} | ${i.memo}`));
+          lines.push('');
+        }
+      });
+
+      return lines.join('\n');
+    }
+
+    function triggerDownload(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      currentUser.downloadCount = (currentUser.downloadCount || 0) + 1;
+      saveCurrentUserData();
+    }
+
+    function switchMobileTab(tab) {
+      const recPanel = document.getElementById('records-panel');
+      const portPanel = document.getElementById('portfolio-panel');
+      const btnRec = document.getElementById('mobile-tab-records');
+      const btnPort = document.getElementById('mobile-tab-portfolio');
+
+      if (tab === 'records') {
+        recPanel.classList.remove('hidden');
+        portPanel.classList.add('hidden');
+        portPanel.classList.remove('block');
+        btnRec.className = 'flex-1 py-2 rounded-lg bg-white text-slate-900 font-bold text-xs shadow-sm';
+        btnPort.className = 'flex-1 py-2 rounded-lg text-slate-600 font-semibold text-xs';
+      } else {
+        recPanel.classList.add('hidden');
+        portPanel.classList.remove('hidden');
+        portPanel.classList.add('block');
+        btnPort.className = 'flex-1 py-2 rounded-lg bg-white text-slate-900 font-bold text-xs shadow-sm';
+        btnRec.className = 'flex-1 py-2 rounded-lg text-slate-600 font-semibold text-xs';
+      }
+    }
+
+    function renderAnalyticsModal() {
+      const users = Object.values(loadAllUsers());
+      const totalUsers = users.length;
+      const trialingUsers = users.filter(u => u.isTrialing).length;
+      const allLogs = users.flatMap(u => (u.logs || []).map(l => ({ ...l, category: normalizeCategoryKey(l.category) })));
+      const totalDownloads = users.reduce((acc, u) => acc + (u.downloadCount || 0), 0);
+
+      const catStats = CATEGORY_KEYS.map(catKey => {
+        const count = allLogs.filter(l => l.category === catKey).length;
+        const pct = allLogs.length ? Math.round((count / allLogs.length) * 100) : 0;
+        return { label: getCategoryLabel(catKey), count, pct };
+      });
+
+      document.getElementById('analytics-content').innerHTML = `
+        <div class="grid grid-cols-3 gap-3 text-center">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="text-[11px] text-slate-500">${currentLang === 'ko' ? '체험 가입자' : 'Users'}</p>
+            <p class="text-lg font-extrabold text-slate-900">${totalUsers}</p>
+          </div>
+          <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-100">
+            <p class="text-[11px] text-indigo-700">${currentLang === 'ko' ? '결제창 등록' : 'Trialing'}</p>
+            <p class="text-lg font-extrabold text-indigo-700">${trialingUsers}</p>
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-100">
+            <p class="text-[11px] text-emerald-700">${currentLang === 'ko' ? '다운로드 수' : 'Downloads'}</p>
+            <p class="text-lg font-extrabold text-emerald-700">${totalDownloads}</p>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <p class="text-xs font-bold text-slate-700">${currentLang === 'ko' ? `카테고리별 기록 분포 (총 ${allLogs.length}건)` : `Category Distribution (${allLogs.length} logs)`}</p>
+          ${catStats.map(s => `
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs">
+                <span class="font-medium text-slate-700">${escapeHtml(s.label)}</span>
+                <span class="font-bold text-slate-900">${s.count} (${s.pct}%)</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+                <div class="h-full bg-indigo-600 rounded-full" style="width: ${s.pct}%"></div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.documentElement.lang = currentLang;
+      applyStaticTranslations();
+      document.getElementById('input-date').value = getTodayStr();
+
+      document.getElementById('login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        loginUser({
+          name: document.getElementById('login-name').value,
+          univ: document.getElementById('login-univ').value,
+          major: document.getElementById('login-major').value,
+          isDemo: false
+        });
+      });
+
+      document.getElementById('demo-login-btn').addEventListener('click', () => {
+        loginUser({
+          name: currentLang === 'ko' ? '김민수' : 'Minsu Kim',
+          univ: currentLang === 'ko' ? '한국대학교' : 'Hankuk University',
+          major: currentLang === 'ko' ? '소프트웨어학과 3학년' : 'CS Junior',
+          isDemo: true
+        });
+      });
+
+      document.getElementById('switch-user-btn').addEventListener('click', () => {
+        renderRecentAccounts();
+        document.getElementById('login-screen').classList.remove('hidden');
+      });
+
+      document.getElementById('quick-log-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const project = document.getElementById('input-project').value.trim();
+        const category = document.getElementById('input-category').value;
+        const date = document.getElementById('input-date').value;
+        const memo = document.getElementById('input-memo').value.trim();
+        if (!project || !date || !memo) return;
+
+        currentUser.logs.push({
+          id: 'log_' + Date.now(),
+          project,
+          category,
+          date,
+          memo
+        });
+
+        saveCurrentUserData();
+        document.getElementById('input-memo').value = '';
+
+        const indicator = document.getElementById('save-indicator');
+        indicator.classList.remove('opacity-0');
+        setTimeout(() => indicator.classList.add('opacity-0'), 1500);
+
+        renderAll();
+      });
+
+      document.getElementById('portfolio-target-select').addEventListener('change', (e) => {
+        selectedPortfolioTarget = e.target.value;
+        renderPortfolioDocument();
+      });
+
+      document.getElementById('btn-download-pdf').addEventListener('click', () => {
+        currentUser.downloadCount = (currentUser.downloadCount || 0) + 1;
+        saveCurrentUserData();
+        window.print();
+      });
+
+      document.getElementById('btn-download-md').addEventListener('click', () => {
+        const md = buildPortfolioPlainText(true);
+        triggerDownload(`${currentUser.name}_Careerlog_Portfolio.md`, md, 'text/markdown;charset=utf-8');
+      });
+
+      document.getElementById('btn-download-txt').addEventListener('click', () => {
+        const txt = buildPortfolioPlainText(false);
+        triggerDownload(`${currentUser.name}_Careerlog_Portfolio.txt`, txt, 'text/plain;charset=utf-8');
+      });
+
+      document.getElementById('btn-copy-portfolio').addEventListener('click', async () => {
+        const txt = buildPortfolioPlainText(false);
+        await navigator.clipboard.writeText(txt);
+        alert(t('copiedAlert'));
+      });
+
+      document.getElementById('mobile-tab-records').addEventListener('click', () => switchMobileTab('records'));
+      document.getElementById('mobile-tab-portfolio').addEventListener('click', () => switchMobileTab('portfolio'));
+
+      const billingModal = document.getElementById('billing-modal');
+      document.getElementById('open-billing-btn').addEventListener('click', () => {
+        const form = document.getElementById('billing-form');
+        const activeBox = document.getElementById('trial-active-box');
+        if (currentUser && currentUser.isTrialing) {
+          form.classList.add('hidden');
+          activeBox.classList.remove('hidden');
+        } else {
+          form.classList.remove('hidden');
+          activeBox.classList.add('hidden');
+        }
+        billingModal.classList.remove('hidden');
+      });
+
+      document.getElementById('close-billing-btn').addEventListener('click', () => {
+        billingModal.classList.add('hidden');
+      });
+
+      document.getElementById('card-number').addEventListener('input', (e) => {
+        const digits = e.target.value.replace(/\D/g, '').slice(0, 16);
+        e.target.value = digits.replace(/(\d{4})(?=\d)/g, '$1-');
+      });
+
+      document.getElementById('billing-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        currentUser.isTrialing = true;
+        currentUser.trialStartDate = getTodayStr();
+        saveCurrentUserData();
+        billingModal.classList.add('hidden');
+        alert(t('trialStartedAlert'));
+        renderAll();
+      });
+
+      document.getElementById('cancel-trial-btn').addEventListener('click', () => {
+        currentUser.isTrialing = false;
+        saveCurrentUserData();
+        billingModal.classList.add('hidden');
+        alert(t('trialCanceledAlert'));
+        renderAll();
+      });
+
+      const analyticsModal = document.getElementById('analytics-modal');
+      document.getElementById('open-analytics-btn').addEventListener('click', () => {
+        renderAnalyticsModal();
+        analyticsModal.classList.remove('hidden');
+      });
+      document.getElementById('close-analytics-btn').addEventListener('click', () => {
+        analyticsModal.classList.add('hidden');
+      });
+
+      const savedUserId = localStorage.getItem(STORAGE_KEY_CURRENT);
+      const users = loadAllUsers();
+      if (savedUserId && users[savedUserId]) {
+        currentUser = users[savedUserId];
+        document.getElementById('login-screen').classList.add('hidden');
+        renderAll();
+      } else {
+        renderRecentAccounts();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -148,14 +148,11 @@
         </button>
       </form>
 
-      <div class="mt-4 pt-4 border-t border-slate-100 space-y-2">
+      <div class="mt-4 pt-4 border-t border-slate-100">
         <button type="button" id="demo-login-btn" data-i18n="btnDemo"
           class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs transition">
           체험용 학생 계정으로 둘러보기 (demo@careerlog.kr)
         </button>
-        <p class="text-[11px] text-center text-slate-400">
-          운영자 계정: <span class="font-mono text-slate-600">admin@careerlog.kr</span> (회원가입 후 로그인 시 운영자 뷰어 활성화)
-        </p>
       </div>
     </div>
   </div>
@@ -237,6 +234,8 @@
         </div>
         <span id="save-indicator" class="text-xs font-medium text-emerald-600 opacity-0 transition-opacity" data-i18n="savedMsg">✓ 클라우드 저장 완료</span>
       </div>
+
+      <p id="log-feedback-msg" class="hidden mb-3 px-3 py-2 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold"></p>
 
       <form id="quick-log-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
         <div class="sm:col-span-3">
@@ -416,13 +415,13 @@
     </div>
   </div>
 
-  <!-- ==================== 6. 운영자 전용 소비자 데이터 수집 뷰어 모달 ==================== -->
+  <!-- ==================== 6. 운영자 전용 사용자 이용현황 뷰어 모달 ==================== -->
   <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 no-print overflow-y-auto">
     <div class="bg-white w-full max-w-4xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto">
       <div class="px-6 py-4 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">CLOUD OPERATOR CONSOLE</span>
-          <h3 class="font-extrabold text-lg">🛡️ 운영자 소비자 데이터 수집 현황</h3>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">OPERATOR USAGE CONSOLE</span>
+          <h3 class="font-extrabold text-lg">🛡️ 운영자 사용자 이용현황</h3>
         </div>
         <div class="flex items-center gap-2">
           <button type="button" onclick="exportCollectedCsv()"
@@ -456,7 +455,6 @@
       : null;
 
     const CATEGORY_KEYS = ['club', 'contest', 'intern', 'team', 'external'];
-    const ADMIN_EMAIL = 'admin@careerlog.kr';
 
     const I18N = {
       ko: {
@@ -475,7 +473,6 @@
         btnLogout: '로그아웃 (다른 계정 로그인)',
         btnDeleteAccount: '회원 탈퇴 (본인 정보 지우기)',
         confirmDeleteAccount: '정말 회원 탈퇴하시겠습니까? 계정 정보와 모든 기기에 저장된 활동 기록이 영구 삭제됩니다.',
-        adminCannotDeleteAlert: '기본 운영자 계정은 탈퇴할 수 없습니다.',
         accountDeletedAlert: '회원 탈퇴가 완료되어 본인 정보가 모두 삭제되었습니다.',
         labelName: '이름 *',
         phName: '예: 김태성',
@@ -495,7 +492,7 @@
         btnTrialManage: '✓ PRO 체험 관리',
         liveLogTitle: '실시간 활동 기록',
         liveLogSub: '어느 기기에서 로그인해도 동일하게 불러와지며 AI가 요약해 줍니다',
-        savedMsg: '✓ 클라우드 저장 완료',
+        savedMsg: '✓ 저장 완료',
         phProject: '프로젝트명 (예: 초록마을)',
         phMemo: '오늘 한 일이나 회의 내용을 편하게 적어주세요',
         btnRecord: '기록',
@@ -568,7 +565,6 @@
         btnLogout: 'Sign Out (Switch Account)',
         btnDeleteAccount: 'Delete Account (Erase My Data)',
         confirmDeleteAccount: 'Are you sure you want to delete your account? Your profile and all activity logs across devices will be permanently deleted.',
-        adminCannotDeleteAlert: 'The default operator account cannot be deleted.',
         accountDeletedAlert: 'Your account and personal data have been deleted.',
         labelName: 'Full Name *',
         phName: 'e.g. Taesung Kim',
@@ -647,10 +643,10 @@
       }
     };
 
-    const STORAGE_KEY_ACCOUNTS = 'careerlog_local_fallback_v5';
-    const STORAGE_KEY_SESSION = 'careerlog_local_session_v5';
-    const STORAGE_KEY_REMEMBER_ID = 'careerlog_remembered_id_v5';
-    const STORAGE_KEY_LANG = 'careerlog_lang_v5';
+    const STORAGE_KEY_ACCOUNTS = 'careerlog_local_fallback_v7';
+    const STORAGE_KEY_SESSION = 'careerlog_local_session_v7';
+    const STORAGE_KEY_REMEMBER_ID = 'careerlog_remembered_id_v7';
+    const STORAGE_KEY_LANG = 'careerlog_lang_v7';
 
     let currentLang = localStorage.getItem(STORAGE_KEY_LANG) || 'ko';
     let currentUser = null;
@@ -660,8 +656,26 @@
     let inspectedAdminEmail = null;
     let cachedAdminConsumers = [];
 
+    function isAdminUser(user) {
+      return !!(user && String(user.role || '').toLowerCase() === 'admin');
+    }
+
     function t(key) {
       return I18N[currentLang][key] || key;
+    }
+
+    function showLogFeedback(msg, isError = true) {
+      const el = document.getElementById('log-feedback-msg');
+      if (!msg) {
+        el.classList.add('hidden');
+        el.textContent = '';
+        return;
+      }
+      el.textContent = msg;
+      el.className = isError
+        ? 'mb-3 px-3 py-2 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold'
+        : 'mb-3 px-3 py-2 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold';
+      el.classList.remove('hidden');
     }
 
     function applyRememberIdPreference(email, shouldRemember) {
@@ -875,35 +889,52 @@
       localStorage.setItem(STORAGE_KEY_ACCOUNTS, JSON.stringify(accounts));
     }
 
-    async function cloudLoadUserBundle(authUser, fallbackMeta = {}) {
-      if (!sb) return null;
+    async function ensureCloudProfile(authUser, fallbackMeta = {}) {
+      if (!sb || !authUser) return null;
 
-      let { data: profile } = await sb
+      let { data: profile, error: selectErr } = await sb
         .from('careerlog_profiles')
         .select('*')
         .eq('user_id', authUser.id)
         .maybeSingle();
 
       if (!profile) {
-        const isAdmin = authUser.email.toLowerCase() === ADMIN_EMAIL;
         const newProfile = {
           user_id: authUser.id,
-          email: authUser.email.toLowerCase(),
-          name: fallbackMeta.name || authUser.user_metadata?.name || authUser.email.split('@')[0],
+          email: (authUser.email || '').toLowerCase(),
+          name: fallbackMeta.name || authUser.user_metadata?.name || (authUser.email || '').split('@')[0] || '사용자',
           univ: fallbackMeta.univ || authUser.user_metadata?.univ || '경희대학교',
           major: fallbackMeta.major || authUser.user_metadata?.major || '전공 미입력',
-          role: isAdmin ? 'admin' : 'student',
+          role: 'student',
           privacy_agreed_at: fallbackMeta.privacyAgreedAt || getTodayStr(),
-          is_trialing: isAdmin,
-          trial_start_date: isAdmin ? getTodayStr() : null,
+          is_trialing: false,
+          trial_start_date: null,
           download_count: 0
         };
+
         const { data: inserted } = await sb
           .from('careerlog_profiles')
-          .insert(newProfile)
+          .upsert(newProfile, { onConflict: 'user_id' })
           .select()
-          .single();
+          .maybeSingle();
+
         profile = inserted || newProfile;
+      }
+
+      if (selectErr && !profile) {
+        return {
+          id: authUser.id,
+          email: (authUser.email || '').toLowerCase(),
+          name: fallbackMeta.name || authUser.user_metadata?.name || (authUser.email || '').split('@')[0] || '사용자',
+          univ: fallbackMeta.univ || '경희대학교',
+          major: fallbackMeta.major || '전공 미입력',
+          role: 'student',
+          privacyAgreedAt: getTodayStr(),
+          isTrialing: false,
+          trialStartDate: null,
+          downloadCount: 0,
+          logs: []
+        };
       }
 
       const { data: logRows } = await sb
@@ -914,12 +945,12 @@
 
       return {
         id: authUser.id,
-        email: profile.email,
-        name: profile.name,
-        univ: profile.univ,
-        major: profile.major,
-        role: profile.role || (profile.email === ADMIN_EMAIL ? 'admin' : 'student'),
-        privacyAgreedAt: profile.privacy_agreed_at,
+        email: profile.email || (authUser.email || '').toLowerCase(),
+        name: profile.name || '사용자',
+        univ: profile.univ || '경희대학교',
+        major: profile.major || '전공 미입력',
+        role: profile.role || 'student',
+        privacyAgreedAt: profile.privacy_agreed_at || getTodayStr(),
         isTrialing: !!profile.is_trialing,
         trialStartDate: profile.trial_start_date,
         downloadCount: profile.download_count || 0,
@@ -938,12 +969,18 @@
       if (sb && currentUser.id && !currentUser.isDemoLocal) {
         await sb
           .from('careerlog_profiles')
-          .update({
+          .upsert({
+            user_id: currentUser.id,
+            email: currentUser.email,
+            name: currentUser.name,
+            univ: currentUser.univ,
+            major: currentUser.major,
+            role: currentUser.role || 'student',
+            privacy_agreed_at: currentUser.privacyAgreedAt || getTodayStr(),
             is_trialing: currentUser.isTrialing,
             trial_start_date: currentUser.trialStartDate,
             download_count: currentUser.downloadCount || 0
-          })
-          .eq('user_id', currentUser.id);
+          }, { onConflict: 'user_id' });
       } else {
         const accounts = loadLocalAccounts();
         accounts[currentUser.email] = currentUser;
@@ -954,10 +991,11 @@
 
     window.syncFromCloud = async function() {
       if (!currentUser) return;
+      showLogFeedback('', false);
       if (sb && !currentUser.isDemoLocal) {
         const { data: { user } } = await sb.auth.getUser();
         if (user) {
-          const refreshed = await cloudLoadUserBundle(user);
+          const refreshed = await ensureCloudProfile(user);
           if (refreshed) {
             currentUser = refreshed;
             renderAll();
@@ -978,6 +1016,8 @@
 
     function completeLogin(userObj) {
       currentUser = userObj;
+      showLogFeedback('', false);
+
       if (!sb || userObj.isDemoLocal) {
         const accounts = loadLocalAccounts();
         accounts[userObj.email] = userObj;
@@ -989,7 +1029,7 @@
       document.getElementById('user-dropdown').classList.add('hidden');
 
       const adminBtn = document.getElementById('open-admin-btn');
-      if (currentUser.role === 'admin' || currentUser.email === ADMIN_EMAIL) {
+      if (isAdminUser(currentUser)) {
         adminBtn.classList.remove('hidden');
         adminBtn.classList.add('inline-flex');
       } else {
@@ -1461,6 +1501,7 @@
       `;
     }
 
+    // ==================== 운영자 사용자 이용현황 뷰어 ====================
     window.inspectUserLogs = function(email) {
       inspectedAdminEmail = inspectedAdminEmail === email ? null : email;
       paintAdminTable();
@@ -1468,14 +1509,14 @@
 
     async function renderAdminDashboard() {
       const container = document.getElementById('admin-content');
-      container.innerHTML = `<p class="py-12 text-center text-xs text-slate-500">클라우드에서 전체 소비자 데이터를 불러오는 중...</p>`;
+      container.innerHTML = `<p class="py-12 text-center text-xs text-slate-500">사용자 이용현황을 불러오는 중...</p>`;
 
       if (sb) {
         const { data: profiles } = await sb.from('careerlog_profiles').select('*').order('created_at', { ascending: false });
         const { data: logs } = await sb.from('careerlog_logs').select('*').order('log_date', { ascending: true });
 
         cachedAdminConsumers = (profiles || [])
-          .filter(p => p.role !== 'admin' && p.email !== ADMIN_EMAIL)
+          .filter(p => String(p.role || '').toLowerCase() !== 'admin')
           .map(p => ({
             name: p.name,
             email: p.email,
@@ -1495,7 +1536,7 @@
               }))
           }));
       } else {
-        cachedAdminConsumers = Object.values(loadLocalAccounts()).filter(u => u.role !== 'admin' && u.email !== ADMIN_EMAIL);
+        cachedAdminConsumers = Object.values(loadLocalAccounts()).filter(u => !isAdminUser(u));
       }
 
       paintAdminTable();
@@ -1508,6 +1549,7 @@
         category: normalizeCategoryKey(l.category)
       })));
       const trialingCount = consumers.filter(u => u.isTrialing).length;
+      const activeLogUsers = consumers.filter(u => (u.logs || []).length > 0).length;
       const totalDownloads = consumers.reduce((sum, u) => sum + (u.downloadCount || 0), 0);
 
       const catBreakdown = CATEGORY_KEYS.map(catKey => {
@@ -1519,7 +1561,7 @@
       const inspectedUser = inspectedAdminEmail ? consumers.find(u => u.email === inspectedAdminEmail) : null;
 
       const rowsHtml = consumers.length === 0
-        ? `<tr><td colspan="7" class="py-8 text-center text-xs text-slate-400">아직 가입한 소비자 계정이 없습니다.</td></tr>`
+        ? `<tr><td colspan="7" class="py-8 text-center text-xs text-slate-400">아직 가입한 사용자 계정이 없습니다.</td></tr>`
         : consumers.map(u => {
             const logCount = (u.logs || []).length;
             const isSelected = inspectedAdminEmail === u.email;
@@ -1556,7 +1598,7 @@
             <span class="text-xs text-slate-500">${escapeHtml(inspectedUser.univ)} · ${escapeHtml(inspectedUser.major)}</span>
           </div>
           ${(inspectedUser.logs || []).length === 0
-            ? `<p class="text-xs text-slate-500">이 회원이 작성한 활동 기록이 아직 없습니다.</p>`
+            ? `<p class="text-xs text-slate-500">이 사용자가 작성한 활동 기록이 아직 없습니다.</p>`
             : `<ul class="divide-y divide-amber-200/60 bg-white rounded-xl border border-amber-200/80 px-3.5">
                 ${inspectedUser.logs.map(l => `
                   <li class="py-2 text-xs">
@@ -1573,15 +1615,15 @@
       document.getElementById('admin-content').innerHTML = `
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
           <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-            <p class="text-[11px] text-slate-500">가입 소비자 수</p>
-            <p class="text-xl font-extrabold text-slate-900 mt-0.5">${consumers.length}명</p>
+            <p class="text-[11px] text-slate-500">전체 가입자 / 활동자</p>
+            <p class="text-xl font-extrabold text-slate-900 mt-0.5">${consumers.length}명 / ${activeLogUsers}명</p>
           </div>
           <div class="p-3.5 rounded-xl bg-indigo-50 border border-indigo-100">
-            <p class="text-[11px] text-indigo-700">무료체험 결제등록</p>
+            <p class="text-[11px] text-indigo-700">무료체험 등록</p>
             <p class="text-xl font-extrabold text-indigo-700 mt-0.5">${trialingCount}명</p>
           </div>
           <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-100">
-            <p class="text-[11px] text-emerald-700">누적 수집 로그</p>
+            <p class="text-[11px] text-emerald-700">누적 활동 로그</p>
             <p class="text-xl font-extrabold text-emerald-700 mt-0.5">${allLogs.length}건</p>
           </div>
           <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-100">
@@ -1591,7 +1633,7 @@
         </div>
 
         <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-2.5">
-          <p class="text-xs font-bold text-slate-800">전체 소비자 카테고리별 기록 분포 (총 ${allLogs.length}건)</p>
+          <p class="text-xs font-bold text-slate-800">전체 사용자 카테고리별 이용 현황 (총 ${allLogs.length}건)</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             ${catBreakdown.map(c => `
               <div class="space-y-1">
@@ -1633,7 +1675,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `careerlog_collected_data_${getTodayStr()}.json`;
+      a.download = `careerlog_usage_data_${getTodayStr()}.json`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -1674,7 +1716,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `careerlog_collected_logs_${getTodayStr()}.csv`;
+      a.download = `careerlog_usage_logs_${getTodayStr()}.csv`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -1721,11 +1763,12 @@
               showAuthError(error.message);
               return;
             }
-            if (!data.session) {
-              showAuthError('Supabase 설정에서 Email Confirm(이메일 인증)을 끄면 가입 즉시 로그인됩니다.');
+            const activeUser = data.session?.user || data.user;
+            if (!activeUser) {
+              showAuthError('Supabase 설정에서 Confirm email을 끄면 가입 즉시 로그인됩니다.');
               return;
             }
-            const userBundle = await cloudLoadUserBundle(data.user, {
+            const userBundle = await ensureCloudProfile(activeUser, {
               name,
               univ,
               major,
@@ -1745,7 +1788,7 @@
               name,
               univ,
               major,
-              role: email === ADMIN_EMAIL ? 'admin' : 'student',
+              role: 'student',
               privacyAgreedAt: getTodayStr(),
               isTrialing: false,
               trialStartDate: null,
@@ -1775,7 +1818,7 @@
               return;
             }
             applyRememberIdPreference(email, shouldRemember);
-            const userBundle = await cloudLoadUserBundle(data.user);
+            const userBundle = await ensureCloudProfile(data.user);
             completeLogin(userBundle);
           } else {
             const accounts = loadLocalAccounts();
@@ -1839,11 +1882,6 @@
         if (!currentUser) return;
         userDropdown.classList.add('hidden');
 
-        if (currentUser.role === 'admin' || currentUser.email === ADMIN_EMAIL) {
-          alert(t('adminCannotDeleteAlert'));
-          return;
-        }
-
         if (!confirm(t('confirmDeleteAccount'))) return;
 
         const targetEmail = currentUser.email;
@@ -1862,6 +1900,8 @@
         }
 
         currentUser = null;
+        document.getElementById('open-admin-btn').classList.add('hidden');
+        document.getElementById('open-admin-btn').classList.remove('inline-flex');
         document.getElementById('signin-password').value = '';
         document.getElementById('signup-form').reset();
         document.getElementById('auth-error-msg').classList.add('hidden');
@@ -1871,9 +1911,12 @@
         alert(t('accountDeletedAlert'));
       });
 
+      // 실시간 작업 기록 추가 (DB 저장 실패 시 원인 안내)
       document.getElementById('quick-log-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         if (!currentUser) return;
+        showLogFeedback('', false);
+
         const project = document.getElementById('input-project').value.trim();
         const category = document.getElementById('input-category').value;
         const date = document.getElementById('input-date').value;
@@ -1885,6 +1928,8 @@
 
         try {
           if (sb && !currentUser.isDemoLocal) {
+            await persistProfileUpdate();
+
             const { data, error } = await sb
               .from('careerlog_logs')
               .insert({
@@ -1897,15 +1942,18 @@
               .select()
               .single();
 
-            if (!error && data) {
-              currentUser.logs.push({
-                id: data.id,
-                project: data.project,
-                category: data.category,
-                date: data.log_date,
-                memo: data.memo
-              });
+            if (error) {
+              showLogFeedback('DB 저장 오류: ' + error.message + ' (Supabase SQL Editor에서 테이블/정책을 먼저 실행해 주세요.)', true);
+              return;
             }
+
+            currentUser.logs.push({
+              id: data.id,
+              project: data.project,
+              category: data.category,
+              date: data.log_date,
+              memo: data.memo
+            });
           } else {
             currentUser.logs.push({
               id: 'log_' + Date.now(),
@@ -2017,7 +2065,7 @@
       if (sb) {
         const { data: { session } } = await sb.auth.getSession();
         if (session && session.user) {
-          const userBundle = await cloudLoadUserBundle(session.user);
+          const userBundle = await ensureCloudProfile(session.user);
           if (userBundle) completeLogin(userBundle);
         }
       } else {

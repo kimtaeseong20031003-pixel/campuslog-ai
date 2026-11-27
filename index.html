@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>커리어로그 (Careerlog) — 대학생 실시간 활동 기록 & 포트폴리오</title>
+  <title>커리어로그 (Careerlog) — 대학생 실시간 활동 기록 & AI 포트폴리오</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&display=swap');
@@ -41,12 +41,12 @@
         </div>
         <button type="button" onclick="toggleLanguage()"
           class="px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-bold text-slate-700 transition">
-          <span class="lang-toggle-label">EN / 한국어</span>
+          <span class="lang-toggle-label">EN</span>
         </button>
       </div>
 
       <h1 class="text-2xl font-extrabold text-slate-900 mt-3 leading-snug" data-i18n="loginHeadline">
-        오늘 한 활동을 3초 만에 기록하고,<br/>포트폴리오로 바로 다운받으세요.
+        오늘 한 활동을 3초 만에 기록하고,<br/>AI 요약 포트폴리오로 다운받으세요.
       </h1>
       <p class="text-sm text-slate-500 mt-2" data-i18n="loginSub">
         이메일·전화번호 인증 없이 이름과 전공만 입력하면 바로 시작할 수 있습니다.
@@ -55,18 +55,18 @@
       <form id="login-form" class="mt-6 space-y-4">
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="labelName">이름 또는 닉네임 *</label>
-          <input type="text" id="login-name" required data-i18n-placeholder="phName" placeholder="예: 김민수"
+          <input type="text" id="login-name" required data-i18n-placeholder="phName" placeholder="예: 김태성"
             class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="labelUniv">대학교</label>
-            <input type="text" id="login-univ" data-i18n-placeholder="phUniv" placeholder="예: 한국대학교"
+            <input type="text" id="login-univ" data-i18n-placeholder="phUniv" placeholder="예: 경희대학교"
               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1" data-i18n="labelMajor">전공 / 학년</label>
-            <input type="text" id="login-major" data-i18n-placeholder="phMajor" placeholder="예: 경영학과 3학년"
+            <input type="text" id="login-major" data-i18n-placeholder="phMajor" placeholder="예: 빅데이터응용학과/2학년"
               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
         </div>
@@ -79,7 +79,7 @@
       <div class="mt-4 pt-4 border-t border-slate-100 flex flex-col gap-2">
         <button type="button" id="demo-login-btn" data-i18n="btnDemo"
           class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs transition">
-          샘플 데이터로 바로 둘러보기 (김민수 · 소프트웨어학과 3학년)
+          샘플 데이터로 바로 둘러보기 (김태성 · 빅데이터응용학과/2학년)
         </button>
         <div id="recent-accounts-box" class="hidden mt-2">
           <p class="text-[11px] font-semibold text-slate-400 mb-1.5" data-i18n="recentAccounts">최근 접속 계정으로 빠른 전환</p>
@@ -132,7 +132,7 @@
         <div class="flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
           <h2 class="font-bold text-sm sm:text-base text-slate-900" data-i18n="liveLogTitle">실시간 활동 기록</h2>
-          <span class="text-xs text-slate-400" data-i18n="liveLogSub">날짜별로 쌓고, 같은 카테고리끼리 자동 묶음 정리됩니다</span>
+          <span class="text-xs text-slate-400" data-i18n="liveLogSub">편하게 적어도 AI가 포트폴리오 문장과 핵심 요약으로 다듬어 줍니다</span>
         </div>
         <span id="save-indicator" class="text-xs font-medium text-emerald-600 opacity-0 transition-opacity" data-i18n="savedMsg">✓ 저장 완료</span>
       </div>
@@ -140,7 +140,7 @@
       <form id="quick-log-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
         <div class="sm:col-span-3">
           <input type="text" id="input-project" list="project-datalist" required
-            data-i18n-placeholder="phProject" placeholder="프로젝트명 (예: 멋사 해커톤)"
+            data-i18n-placeholder="phProject" placeholder="프로젝트명 (예: 초록마을)"
             class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           <datalist id="project-datalist"></datalist>
         </div>
@@ -158,7 +158,7 @@
 
         <div class="sm:col-span-4">
           <input type="text" id="input-memo" required
-            data-i18n-placeholder="phMemo" placeholder="오늘 한 작업과 결과를 한 줄로 기록하세요"
+            data-i18n-placeholder="phMemo" placeholder="오늘 한 일이나 회의 내용을 편하게 적어주세요"
             class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
 
@@ -179,7 +179,7 @@
       </button>
       <button type="button" id="mobile-tab-portfolio" data-i18n="tabPortfolio"
         class="flex-1 py-2 rounded-lg text-slate-600 font-semibold text-xs">
-        포트폴리오 미리보기 · 다운로드
+        AI 요약 포트폴리오 · 다운로드
       </button>
     </div>
 
@@ -196,33 +196,50 @@
         <div id="grouped-records-container" class="space-y-4"></div>
       </section>
 
-      <!-- 우측: 프로젝트/카테고리 포트폴리오 시트 & 다운로드 -->
+      <!-- 우측: AI 요약 포트폴리오 시트 & 다운로드 -->
       <section id="portfolio-panel" class="hidden lg:block lg:col-span-6 space-y-3">
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-2 no-print">
-          <div class="flex items-center gap-2 flex-1 min-w-[200px]">
-            <label for="portfolio-target-select" class="text-xs font-bold text-slate-600 whitespace-nowrap" data-i18n="outputTarget">출력 대상:</label>
-            <select id="portfolio-target-select"
-              class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
-            </select>
+        <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 space-y-3 no-print">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-1 min-w-[190px]">
+              <label for="portfolio-target-select" class="text-xs font-bold text-slate-600 whitespace-nowrap" data-i18n="outputTarget">출력 대상:</label>
+              <select id="portfolio-target-select"
+                class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              </select>
+            </div>
+
+            <!-- AI 요약 보기 vs 원본 메모 보기 토글 -->
+            <div class="inline-flex rounded-lg bg-slate-100 p-0.5">
+              <button type="button" id="mode-ai-btn" onclick="setSummaryMode(true)"
+                class="px-2.5 py-1 rounded-md bg-white text-indigo-700 font-bold text-xs shadow-sm transition" data-i18n="aiPolishOn">
+                ✨ AI 요약·다듬기
+              </button>
+              <button type="button" id="mode-raw-btn" onclick="setSummaryMode(false)"
+                class="px-2.5 py-1 rounded-md text-slate-600 font-semibold text-xs transition" data-i18n="aiPolishOff">
+                원본 메모
+              </button>
+            </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button type="button" id="btn-download-pdf" data-i18n="btnPdf"
-              class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
-              PDF 저장
-            </button>
-            <button type="button" id="btn-download-md" data-i18n="btnMd"
-              class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
-              .md 다운
-            </button>
-            <button type="button" id="btn-download-txt" data-i18n="btnTxt"
-              class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
-              .txt 다운
-            </button>
-            <button type="button" id="btn-copy-portfolio" data-i18n="btnCopy"
-              class="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
-              복사
-            </button>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+            <span class="text-[11px] text-slate-400" data-i18n="exportHint">선택된 보기(AI 요약 또는 원본) 기준으로 다운로드됩니다</span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" id="btn-download-pdf" data-i18n="btnPdf"
+                class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+                PDF 저장
+              </button>
+              <button type="button" id="btn-download-md" data-i18n="btnMd"
+                class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
+                .md 다운
+              </button>
+              <button type="button" id="btn-download-txt" data-i18n="btnTxt"
+                class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
+                .txt 다운
+              </button>
+              <button type="button" id="btn-copy-portfolio" data-i18n="btnCopy"
+                class="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
+                복사
+              </button>
+            </div>
           </div>
         </div>
 
@@ -304,7 +321,7 @@
     </div>
   </div>
 
-  <!-- ==================== 6. JavaScript 다국어 & 애플리케이션 로직 ==================== -->
+  <!-- ==================== 6. JavaScript AI 요약 엔진 & 앱 로직 ==================== -->
   <script>
     const CATEGORY_KEYS = ['club', 'contest', 'intern', 'team', 'external'];
 
@@ -312,16 +329,16 @@
       ko: {
         brandTitle: '커리어로그',
         univBadge: '대학생 전용',
-        loginHeadline: '오늘 한 활동을 3초 만에 기록하고,<br/>포트폴리오로 바로 다운받으세요.',
+        loginHeadline: '오늘 한 활동을 3초 만에 기록하고,<br/>AI 요약 포트폴리오로 다운받으세요.',
         loginSub: '이메일·전화번호 인증 없이 이름과 전공만 입력하면 바로 시작할 수 있습니다.',
         labelName: '이름 또는 닉네임 *',
-        phName: '예: 김민수',
+        phName: '예: 김태성',
         labelUniv: '대학교',
-        phUniv: '예: 한국대학교',
+        phUniv: '예: 경희대학교',
         labelMajor: '전공 / 학년',
-        phMajor: '예: 경영학과 3학년',
+        phMajor: '예: 빅데이터응용학과/2학년',
         btnStart: '바로 시작하기',
-        btnDemo: '샘플 데이터로 바로 둘러보기 (김민수 · 소프트웨어학과 3학년)',
+        btnDemo: '샘플 데이터로 바로 둘러보기 (김태성 · 빅데이터응용학과/2학년)',
         recentAccounts: '최근 접속 계정으로 빠른 전환',
         freePlan: '무료 플랜',
         proTrialBadge: 'PRO 체험중 (D-30)',
@@ -329,16 +346,19 @@
         btnTrialNav: '✨ 1개월 무료 체험',
         btnTrialManage: '✓ PRO 체험 관리',
         liveLogTitle: '실시간 활동 기록',
-        liveLogSub: '날짜별로 쌓고, 같은 카테고리끼리 자동 묶음 정리됩니다',
+        liveLogSub: '편하게 적어도 AI가 포트폴리오 문장과 핵심 요약으로 다듬어 줍니다',
         savedMsg: '✓ 저장 완료',
-        phProject: '프로젝트명 (예: 멋사 해커톤)',
-        phMemo: '오늘 한 작업과 결과를 한 줄로 기록하세요',
+        phProject: '프로젝트명 (예: 초록마을)',
+        phMemo: '오늘 한 일이나 회의 내용을 편하게 적어주세요',
         btnRecord: '기록',
         tabRecords: '카테고리별 기록 모아보기',
-        tabPortfolio: '포트폴리오 미리보기 · 다운로드',
+        tabPortfolio: 'AI 요약 포트폴리오 · 다운로드',
         groupedHeading: '카테고리별 묶음 정리',
         filterAll: '전체',
         outputTarget: '출력 대상:',
+        aiPolishOn: '✨ AI 요약·다듬기',
+        aiPolishOff: '원본 메모',
+        exportHint: '선택된 보기(AI 요약 또는 원본) 기준으로 다운로드됩니다',
         btnPdf: 'PDF 저장',
         btnMd: '.md 다운',
         btnTxt: '.txt 다운',
@@ -368,10 +388,12 @@
         allPortfolioOption: '전체 활동 통합 포트폴리오',
         optGroupProject: '프로젝트별 포트폴리오',
         optGroupCategory: '카테고리별 묶음 포트폴리오',
-        emptyPortfolioDoc: '기록을 1개 이상 추가하면 자동으로 포트폴리오 문서가 완성됩니다.',
+        emptyPortfolioDoc: '기록을 1개 이상 추가하면 자동으로 AI 요약 포트폴리오가 완성됩니다.',
         statProjects: '포함 프로젝트',
         statLogs: '누적 작업 로그',
         statPeriod: '전체 수행 기간',
+        aiSummaryBadge: 'AI 핵심 요약',
+        rawNoteTag: '원문',
         copiedAlert: '포트폴리오 내용이 클립보드에 복사되었습니다.',
         trialStartedAlert: '결제 수단이 등록되었습니다. 오늘부터 30일간 무료로 PRO 기능을 이용할 수 있습니다.',
         trialCanceledAlert: '무료 체험 자동결제가 해지되었습니다.',
@@ -386,16 +408,16 @@
       en: {
         brandTitle: 'Careerlog',
         univBadge: 'For University Students',
-        loginHeadline: 'Log your daily campus work in 3 seconds,<br/>and download a clean portfolio anytime.',
+        loginHeadline: 'Log campus work in 3 seconds,<br/>and export an AI-polished portfolio.',
         loginSub: 'No email or phone verification required. Just enter your name and major to start.',
         labelName: 'Name or Nickname *',
-        phName: 'e.g. Minsu Kim',
+        phName: 'e.g. Taesung Kim',
         labelUniv: 'University',
-        phUniv: 'e.g. Hankuk University',
+        phUniv: 'e.g. Kyung Hee University',
         labelMajor: 'Major / Year',
-        phMajor: 'e.g. Business Admin, Junior',
+        phMajor: 'e.g. Big Data / Sophomore',
         btnStart: 'Start Now',
-        btnDemo: 'Explore with Sample Data (Minsu Kim · Computer Science)',
+        btnDemo: 'Explore with Sample Data (Taesung Kim · Big Data)',
         recentAccounts: 'Quick Switch Recent Accounts',
         freePlan: 'FREE',
         proTrialBadge: 'PRO Trial (D-30)',
@@ -403,16 +425,19 @@
         btnTrialNav: '✨ 1-Month Free Trial',
         btnTrialManage: '✓ Manage PRO Trial',
         liveLogTitle: 'Live Activity Log',
-        liveLogSub: 'Logs are saved by date and automatically grouped by category',
+        liveLogSub: 'Write naturally—AI polishes entries into clean portfolio bullets and summaries',
         savedMsg: '✓ Saved',
-        phProject: 'Project name (e.g. Campus Hackathon)',
-        phMemo: 'Write what you worked on and achieved today in one line',
+        phProject: 'Project name (e.g. GreenVillage)',
+        phMemo: 'Write what you did or discussed today in your own words',
         btnRecord: 'Log',
         tabRecords: 'Grouped Records',
-        tabPortfolio: 'Portfolio Preview & Download',
+        tabPortfolio: 'AI Portfolio & Export',
         groupedHeading: 'Grouped by Category',
         filterAll: 'All',
         outputTarget: 'Target:',
+        aiPolishOn: '✨ AI Summary',
+        aiPolishOff: 'Raw Notes',
+        exportHint: 'Exports use your currently selected view (AI Summary or Raw Notes)',
         btnPdf: 'Save PDF',
         btnMd: '.md File',
         btnTxt: '.txt File',
@@ -432,7 +457,7 @@
         analyticsTitle: '📊 Free Trial User Behavior Report',
         analyticsSub: 'Real activity logs and portfolio export metrics from trial users',
         emptyLogsTitle: 'No activity logs yet',
-        emptyLogsSub: 'Add a quick one-line note above for your club, contest, or team project.',
+        emptyLogsSub: 'Add a quick note above for your club, contest, or team project.',
         emptyCatMsg: 'No logs recorded in this category.',
         periodLabel: 'Period',
         countUnit: 'logs',
@@ -442,10 +467,12 @@
         allPortfolioOption: 'All Activities Master Portfolio',
         optGroupProject: 'By Project',
         optGroupCategory: 'By Category',
-        emptyPortfolioDoc: 'Add at least one activity log to automatically generate your portfolio.',
+        emptyPortfolioDoc: 'Add at least one activity log to generate your AI portfolio.',
         statProjects: 'Projects',
         statLogs: 'Total Logs',
         statPeriod: 'Active Period',
+        aiSummaryBadge: 'AI Key Summary',
+        rawNoteTag: 'Raw',
         copiedAlert: 'Portfolio text copied to clipboard.',
         trialStartedAlert: 'Payment method registered. Enjoy 30 days of Careerlog PRO for free!',
         trialCanceledAlert: 'Your free trial auto-renewal has been canceled.',
@@ -467,22 +494,10 @@
     let currentUser = null;
     let selectedCategoryFilter = 'ALL';
     let selectedPortfolioTarget = 'ALL';
+    let useAiSummaryMode = true;
 
     function t(key) {
       return I18N[currentLang][key] || key;
-    }
-
-    function getCategoryLabel(catKey) {
-      // 구버전 한글 문자열 데이터 호환
-      const legacyMap = {
-        '동아리/학회': 'club',
-        '공모전/해커톤': 'contest',
-        '인턴/현장실습': 'intern',
-        '전공/팀프로젝트': 'team',
-        '대외활동/봉사': 'external'
-      };
-      const normalized = legacyMap[catKey] || catKey;
-      return I18N[currentLang].categories[normalized] || catKey;
     }
 
     function normalizeCategoryKey(cat) {
@@ -495,6 +510,83 @@
       };
       return legacyMap[cat] || cat;
     }
+
+    function getCategoryLabel(catKey) {
+      const normalized = normalizeCategoryKey(catKey);
+      return I18N[currentLang].categories[normalized] || catKey;
+    }
+
+    // ==================== 방법 B: 스마트 AI 문장 다듬기 & 요약 엔진 ====================
+    // 추후 실제 백엔드 LLM API를 붙일 때 이 함수만 교체하면 됩니다.
+    function polishMemoForPortfolio(rawMemo) {
+      let text = (rawMemo || '').trim();
+      if (!text) return '';
+
+      if (currentLang === 'ko') {
+        // 구어체 종결/연결 표현 정제
+        text = text
+          .replace(/아이디어 회의를 함\.?/g, '아이디어 기획 회의 진행')
+          .replace(/회의를 해서/g, '팀 회의를 거쳐')
+          .replace(/으로 가기로 확정함\.?/g, '(으)로 최종 방향 확정')
+          .replace(/로 가기로 확정함\.?/g, '로 최종 방향 확정')
+          .replace(/현재 나온 아이디어는/g, '도출된 후보안:')
+          .replace(/임\.?$/g, '')
+          .replace(/함\.?$/g, ' 진행')
+          .replace(/했음\.?$/g, ' 완료')
+          .replace(/됨\.?$/g, ' 달성')
+          .replace(/\s+/g, ' ')
+          .trim();
+
+        // 문장 끝 정리
+        if (!/[다요음임]$/.test(text) && !text.endsWith('확정') && !text.endsWith('진행') && !text.endsWith('완료') && !text.endsWith('달성')) {
+          text = text.replace(/\.+$/, '') + ' 수행';
+        }
+        return text.replace(/\.+$/, '');
+      } else {
+        text = text
+          .replace(/\b(we had a meeting about|had a meeting on)\b/gi, 'Led planning discussion on')
+          .replace(/\b(decided to go with|decided on)\b/gi, 'Finalized direction on')
+          .replace(/\s+/g, ' ')
+          .trim();
+        return text.replace(/\.+$/, '');
+      }
+    }
+
+    function generateProjectAiSummary(projectName, categoryKey, items) {
+      const catLabel = getCategoryLabel(categoryKey);
+      const count = items.length;
+      const polishedList = items.map(i => polishMemoForPortfolio(i.memo));
+
+      if (currentLang === 'ko') {
+        if (count === 1) {
+          return `[${catLabel} · ${projectName}] ${polishedList[0]}을(를) 중심으로 활동 기록을 남겼습니다.`;
+        }
+        const first = polishedList[0];
+        const last = polishedList[polishedList.length - 1];
+        return `[${catLabel} · ${projectName}] 총 ${count}회 활동 로그를 통해 '${first}' 단계부터 '${last}' 단계까지 단계적으로 추진했습니다.`;
+      } else {
+        if (count === 1) {
+          return `[${catLabel} · ${projectName}] Recorded key activity focused on ${polishedList[0].toLowerCase()}.`;
+        }
+        const first = polishedList[0];
+        const last = polishedList[polishedList.length - 1];
+        return `[${catLabel} · ${projectName}] Progressed across ${count} logged milestones, moving from "${first}" to "${last}".`;
+      }
+    }
+
+    window.setSummaryMode = function(enabled) {
+      useAiSummaryMode = enabled;
+      const aiBtn = document.getElementById('mode-ai-btn');
+      const rawBtn = document.getElementById('mode-raw-btn');
+      if (enabled) {
+        aiBtn.className = 'px-2.5 py-1 rounded-md bg-white text-indigo-700 font-bold text-xs shadow-sm transition';
+        rawBtn.className = 'px-2.5 py-1 rounded-md text-slate-600 font-semibold text-xs transition';
+      } else {
+        rawBtn.className = 'px-2.5 py-1 rounded-md bg-white text-slate-900 font-bold text-xs shadow-sm transition';
+        aiBtn.className = 'px-2.5 py-1 rounded-md text-slate-600 font-semibold text-xs transition';
+      }
+      renderPortfolioDocument();
+    };
 
     window.toggleLanguage = function() {
       currentLang = currentLang === 'ko' ? 'en' : 'ko';
@@ -536,45 +628,17 @@
       return [
         {
           id: 'log-1',
-          project: 'IT 창업동아리 캡스톤',
+          project: '초록마을',
           category: 'club',
-          date: '2026-09-05',
-          memo: '대학생 팀빌딩 불편점 인터뷰 15명 진행 및 핵심 문제 정의'
+          date: '2026-11-19',
+          memo: '아이디어 회의를 함. 현재 나온 아이디어는 초록간식, 밀키트, 초록반려임.'
         },
         {
           id: 'log-2',
-          project: 'IT 창업동아리 캡스톤',
+          project: '초록마을',
           category: 'club',
-          date: '2026-10-12',
-          memo: 'MVP 프로토타입 제작 및 교내 베타 테스터 42명 확보'
-        },
-        {
-          id: 'log-3',
-          project: 'IT 창업동아리 캡스톤',
-          category: 'club',
-          date: '2026-11-20',
-          memo: '최종 데모데이 발표 진행 및 우수팀 선정'
-        },
-        {
-          id: 'log-4',
-          project: '전국 대학생 AI 해커톤',
-          category: 'contest',
-          date: '2026-10-24',
-          memo: '백엔드 API 및 실시간 요약 프롬프트 파이프라인 24시간 내 구현'
-        },
-        {
-          id: 'log-5',
-          project: '전국 대학생 AI 해커톤',
-          category: 'contest',
-          date: '2026-10-25',
-          memo: '발표 자료 구성 및 시연 진행으로 장려상 수상'
-        },
-        {
-          id: 'log-6',
-          project: '데이터베이스 설계 팀플',
-          category: 'team',
-          date: '2026-11-03',
-          memo: 'ERD 정규화 설계 및 쿼리 응답 속도 35% 개선'
+          date: '2026-11-28',
+          memo: '회의를 해서 아이디어를 초록마을로 가기로 확정함'
         }
       ];
     }
@@ -608,7 +672,7 @@
         users[userId] = {
           id: userId,
           name: cleanName,
-          univ: univ.trim() || (currentLang === 'ko' ? '한국대학교' : 'Hankuk University'),
+          univ: univ.trim() || (currentLang === 'ko' ? '경희대학교' : 'Kyung Hee University'),
           major: major.trim() || (currentLang === 'ko' ? '전공 미입력' : 'Undeclared'),
           isTrialing: false,
           trialStartDate: null,
@@ -869,7 +933,7 @@
         const name = selectedPortfolioTarget.replace('PROJ::', '');
         return {
           title: currentLang === 'ko' ? `${name} — 프로젝트 포트폴리오` : `${name} — Project Portfolio`,
-          subtitle: currentLang === 'ko' ? '프로젝트 단위 실행 타임라인 및 핵심 성과 요약' : 'Project execution timeline and key achievements',
+          subtitle: currentLang === 'ko' ? 'AI 요약 및 기간별 실행 내역 정리' : 'AI summary and chronological execution log',
           logs: logs.filter(l => l.project === name)
         };
       }
@@ -884,7 +948,7 @@
       }
       return {
         title: currentLang === 'ko' ? `${currentUser.name} 대학 활동 포트폴리오` : `${currentUser.name} — University Portfolio`,
-        subtitle: currentLang === 'ko' ? '실시간 누적 경험 기반 역량 및 프로젝트 아카이브' : 'Verified chronological archive of campus projects & activities',
+        subtitle: currentLang === 'ko' ? '실시간 누적 경험 기반 AI 요약 포트폴리오' : 'AI-polished portfolio built from real-time campus logs',
         logs
       };
     }
@@ -914,15 +978,20 @@
       const sectionsHtml = Object.values(groupedByProject).map(group => {
         const period = getPeriodText(group.items);
         const catLabel = getCategoryLabel(group.category);
-        const bulletList = group.items.map(item => `
-          <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
-            <span class="font-mono text-xs font-semibold text-slate-500 shrink-0 mt-0.5">${item.date.replace(/-/g, '.')}</span>
-            <span>${escapeHtml(item.memo)}</span>
-          </li>
-        `).join('');
+        const aiSummary = generateProjectAiSummary(group.project, group.category, group.items);
+
+        const bulletList = group.items.map(item => {
+          const displayText = useAiSummaryMode ? polishMemoForPortfolio(item.memo) : item.memo;
+          return `
+            <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
+              <span class="font-mono text-xs font-semibold text-slate-500 shrink-0 mt-0.5">${item.date.replace(/-/g, '.')}</span>
+              <span>${escapeHtml(displayText)}</span>
+            </li>
+          `;
+        }).join('');
 
         return `
-          <div class="border-l-2 border-indigo-600 pl-4 space-y-2">
+          <div class="border-l-2 border-indigo-600 pl-4 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-1">
               <div class="flex items-center gap-2">
                 <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">${escapeHtml(catLabel)}</span>
@@ -930,7 +999,15 @@
               </div>
               <span class="text-xs font-semibold text-slate-500">${period} (${group.items.length})</span>
             </div>
-            <ul class="space-y-1.5 pt-1">${bulletList}</ul>
+
+            ${useAiSummaryMode ? `
+              <div class="rounded-xl bg-indigo-50/70 border border-indigo-100 px-3.5 py-2.5 text-xs text-indigo-950 leading-relaxed">
+                <span class="font-bold text-indigo-700 mr-1.5">✨ ${t('aiSummaryBadge')}:</span>
+                <span>${escapeHtml(aiSummary)}</span>
+              </div>
+            ` : ''}
+
+            <ul class="space-y-1.5 pt-0.5">${bulletList}</ul>
           </div>
         `;
       }).join('');
@@ -996,13 +1073,27 @@
       Object.values(grouped).forEach(g => {
         const period = getPeriodText(g.items);
         const catLabel = getCategoryLabel(g.category);
+        const aiSummary = generateProjectAiSummary(g.project, g.category, g.items);
+
         if (isMarkdown) {
           lines.push(`## [${catLabel}] ${g.project} (${period})`);
-          g.items.forEach(i => lines.push(`- **${i.date}**: ${i.memo}`));
+          if (useAiSummaryMode) {
+            lines.push(`> **${t('aiSummaryBadge')}**: ${aiSummary}`);
+          }
+          g.items.forEach(i => {
+            const lineText = useAiSummaryMode ? polishMemoForPortfolio(i.memo) : i.memo;
+            lines.push(`- **${i.date}**: ${lineText}`);
+          });
           lines.push('');
         } else {
           lines.push(`■ [${catLabel}] ${g.project} (${period})`);
-          g.items.forEach(i => lines.push(`  - ${i.date} | ${i.memo}`));
+          if (useAiSummaryMode) {
+            lines.push(`  [${t('aiSummaryBadge')}] ${aiSummary}`);
+          }
+          g.items.forEach(i => {
+            const lineText = useAiSummaryMode ? polishMemoForPortfolio(i.memo) : i.memo;
+            lines.push(`  - ${i.date} | ${lineText}`);
+          });
           lines.push('');
         }
       });
@@ -1109,9 +1200,9 @@
 
       document.getElementById('demo-login-btn').addEventListener('click', () => {
         loginUser({
-          name: currentLang === 'ko' ? '김민수' : 'Minsu Kim',
-          univ: currentLang === 'ko' ? '한국대학교' : 'Hankuk University',
-          major: currentLang === 'ko' ? '소프트웨어학과 3학년' : 'CS Junior',
+          name: currentLang === 'ko' ? '김태성' : 'Taesung Kim',
+          univ: currentLang === 'ko' ? '경희대학교' : 'Kyung Hee University',
+          major: currentLang === 'ko' ? '빅데이터응용학과/2학년' : 'Big Data / Sophomore',
           isDemo: true
         });
       });

@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
+
+<!-- ==================== 1. HEAD & 스타일 ==================== -->
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -31,7 +33,7 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- ==================== 1. 로그인 / 회원가입 화면 ==================== -->
+  <!-- ==================== 2. 인증 화면 & 비밀번호 찾기 ==================== -->
   <div id="auth-screen" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 p-6 sm:p-8 my-auto">
       <div class="flex items-center justify-between gap-2 mb-2">
@@ -63,7 +65,7 @@
       <p id="auth-error-msg" class="hidden mt-3 px-3 py-2 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold"></p>
       <p id="auth-info-msg" class="hidden mt-3 px-3 py-2 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold"></p>
 
-      <!-- 1-A. 로그인 폼 -->
+      <!-- 로그인 폼 -->
       <form id="signin-form" class="mt-4 space-y-3.5">
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">이메일 *</label>
@@ -93,7 +95,7 @@
         </button>
       </form>
 
-      <!-- 1-B. 회원가입 폼 -->
+      <!-- 회원가입 폼 -->
       <form id="signup-form" class="hidden mt-4 space-y-3">
         <div class="grid grid-cols-2 gap-2.5">
           <div>
@@ -177,7 +179,7 @@
     </div>
   </div>
 
-  <!-- ==================== 1-C. 비밀번호 찾기 모달 ==================== -->
+  <!-- 비밀번호 찾기 모달 -->
   <div id="forgot-password-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 no-print">
     <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
       <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
@@ -212,7 +214,7 @@
     </div>
   </div>
 
-  <!-- ==================== 2. 상단 내비게이션 바 ==================== -->
+  <!-- ==================== 3. 상단 내비게이션 ==================== -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 no-print">
     <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
       <button type="button" onclick="returnToInitialScreen()" class="flex items-center gap-2 text-left group">
@@ -268,10 +270,10 @@
     </div>
   </header>
 
-  <!-- ==================== 3. 메인 작업 영역 ==================== -->
+  <!-- ==================== 4. 메인 작업 영역 ==================== -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
 
-    <!-- 3-1. 실시간 활동 기록 바 -->
+    <!-- 4-1. 실시간 활동 기록 바 -->
     <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 no-print">
       <div class="flex items-center justify-between gap-2 mb-3.5">
         <div class="flex items-center gap-2">
@@ -299,21 +301,19 @@
           </div>
         </div>
 
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-end gap-2.5">
-          <div class="flex-1">
-            <div class="flex items-center justify-between mb-1">
-              <label for="input-memo" class="text-[11px] font-semibold text-slate-500">활동 내용</label>
-              <span class="text-[11px] text-slate-400">Enter 기록 · Shift+Enter 줄바꿈</span>
-            </div>
-            <textarea id="input-memo" rows="4" required
-              placeholder="활동을 기록해주세요"
-              class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm leading-relaxed resize-y min-h-[104px] focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
-          </div>
+        <div class="space-y-2">
+          <label for="input-memo" class="block text-[11px] font-semibold text-slate-500">활동 내용</label>
+          <textarea id="input-memo" rows="4" required
+            placeholder="활동을 기록해주세요"
+            class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm leading-relaxed resize-y min-h-[104px] focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
 
-          <button type="submit" id="record-submit-btn"
-            class="sm:w-28 sm:h-[104px] py-3 px-4 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white font-bold text-sm transition shrink-0">
-            기록
-          </button>
+          <div class="flex items-center justify-between gap-3 pt-0.5">
+            <span class="text-[11px] text-slate-400">Enter 기록 · Shift+Enter 줄바꿈</span>
+            <button type="submit" id="record-submit-btn"
+              class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white font-bold text-xs sm:text-sm transition shrink-0">
+              기록
+            </button>
+          </div>
         </div>
       </form>
     </section>
@@ -330,7 +330,7 @@
       </button>
     </div>
 
-    <!-- 3-2. 하단 2단 작업 공간 -->
+    <!-- 4-2. 하단 2단 작업 공간 -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <section id="records-panel" class="lg:col-span-6 space-y-4 no-print min-w-0">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -387,7 +387,8 @@
     </div>
   </main>
 
-  <!-- ==================== 4. 프로필 수정 모달 ==================== -->
+  <!-- ==================== 5. 계정/결제/운영자 모달 ==================== -->
+  <!-- 프로필 수정 모달 -->
   <div id="profile-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
     <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
       <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
@@ -444,7 +445,7 @@
     </div>
   </div>
 
-  <!-- ==================== 4-B. 비밀번호 변경 모달 ==================== -->
+  <!-- 비밀번호 변경 모달 -->
   <div id="change-password-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
     <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
       <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
@@ -475,7 +476,7 @@
     </div>
   </div>
 
-  <!-- ==================== 5. 회원탈퇴 모달 ==================== -->
+  <!-- 회원탈퇴 모달 -->
   <div id="withdraw-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 no-print">
     <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
       <div class="px-6 py-4 bg-rose-600 text-white flex items-center justify-between">
@@ -513,7 +514,7 @@
     </div>
   </div>
 
-  <!-- ==================== 6. 1개월 무료 체험 / 결제 모달 ==================== -->
+  <!-- 1개월 무료 체험 / 결제 모달 -->
   <div id="billing-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
     <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
       <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
@@ -571,7 +572,7 @@
     </div>
   </div>
 
-  <!-- ==================== 7. 운영자 이용현황 & 다운로드 모달 ==================== -->
+  <!-- 운영자 이용현황 모달 -->
   <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 no-print overflow-y-auto">
     <div class="bg-white w-full max-w-5xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto">
       <div class="px-6 py-4 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2">
@@ -604,8 +605,8 @@
     </div>
   </div>
 
-  <!-- ==================== 8. JavaScript 로직 ==================== -->
   <script>
+    // ==================== 6. JS - 설정 및 유틸리티 ====================
     const SUPABASE_URL = 'https://vbozkjloaotppgyyklnh.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_4sg9J4VTE78_WUl1DJZxNA_Wo21p77v';
     const TEMP_PASSWORD_FUNCTION_URL = `${SUPABASE_URL}/functions/v1/send-temp-password`;
@@ -696,27 +697,27 @@
         : extractCoreKeyword(log.project);
     }
 
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getPeriodText(logs) {
+      if (!logs || logs.length === 0) return '-';
+      const dates = logs.map(l => l.date).sort();
+      const start = dates[0].replace(/-/g, '.');
+      const end = dates[dates.length - 1].replace(/-/g, '.');
+      return start === end ? start : `${start} ~ ${end}`;
+    }
+
     function closeAllModals() {
       ['profile-modal', 'change-password-modal', 'withdraw-modal', 'billing-modal', 'admin-modal', 'forgot-password-modal']
         .forEach(id => document.getElementById(id).classList.add('hidden'));
       document.getElementById('user-dropdown').classList.add('hidden');
     }
-
-    window.returnToInitialScreen = function() {
-      closeAllModals();
-      selectedCategoryFilter = 'ALL';
-      selectedPortfolioTarget = 'ALL';
-      showAllCategories = false;
-      switchMobileTab('records');
-
-      if (!currentUser) {
-        switchAuthTab('signin');
-        document.getElementById('auth-screen').classList.remove('hidden');
-      } else {
-        renderAll();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    };
 
     function showAuthError(msg) {
       const errBox = document.getElementById('auth-error-msg');
@@ -743,36 +744,6 @@
       el.classList.remove('hidden');
     }
 
-    window.updateSignupButtonState = function() {
-      const checked = document.getElementById('privacy-agree-checkbox').checked;
-      const btn = document.getElementById('signup-submit-btn');
-      if (checked) {
-        btn.disabled = false;
-        btn.textContent = '동의하고 회원가입';
-        btn.className = 'w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition';
-      } else {
-        btn.disabled = true;
-        btn.textContent = '동의 체크 후 회원가입';
-        btn.className = 'w-full py-3 rounded-xl bg-slate-300 text-slate-500 cursor-not-allowed font-bold text-sm shadow-sm transition';
-      }
-    };
-
-    window.updateWithdrawButtonState = function() {
-      const checked = document.getElementById('withdraw-agree-checkbox').checked;
-      const btn = document.getElementById('confirm-withdraw-btn');
-      if (checked) {
-        btn.disabled = false;
-        btn.className = 'px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold transition';
-      } else {
-        btn.disabled = true;
-        btn.className = 'px-4 py-2.5 rounded-xl bg-slate-300 text-slate-500 cursor-not-allowed text-xs font-extrabold transition';
-      }
-    };
-
-    window.togglePrivacyDetail = function() {
-      document.getElementById('privacy-detail-box').classList.toggle('hidden');
-    };
-
     function showLogFeedback(msg) {
       const el = document.getElementById('log-feedback-msg');
       if (!msg) {
@@ -784,20 +755,10 @@
       el.classList.remove('hidden');
     }
 
-    function applyRememberIdPreference(email, shouldRemember) {
-      if (shouldRemember && email) {
-        localStorage.setItem(STORAGE_KEY_REMEMBER_ID, email.trim().toLowerCase());
-      } else {
-        localStorage.removeItem(STORAGE_KEY_REMEMBER_ID);
-      }
-    }
-
-    function syncLoginFormWithRememberedId() {
-      const rememberedId = localStorage.getItem(STORAGE_KEY_REMEMBER_ID) || '';
-      const emailInput = document.getElementById('signin-email');
-      const checkbox = document.getElementById('remember-id-checkbox');
-      emailInput.value = rememberedId;
-      checkbox.checked = !!rememberedId;
+    function showSaveToast() {
+      const indicator = document.getElementById('save-indicator');
+      indicator.classList.remove('opacity-0');
+      setTimeout(() => indicator.classList.add('opacity-0'), 1400);
     }
 
     async function hashPassword(password) {
@@ -832,10 +793,66 @@
     function generateProjectSummary(projectName, keyword, items) {
       const count = items.length;
       const polished = items.map(i => polishMemoForPortfolio(i.memo).replace(/\n+/g, ' '));
-      if (count === 1) {
-        return `[${keyword} · ${projectName}] ${polished[0]}`;
-      }
+      if (count === 1) return `[${keyword} · ${projectName}] ${polished[0]}`;
       return `[${keyword} · ${projectName}] ${count}회 기록: ${polished[0]} → ${polished[polished.length - 1]}`;
+    }
+
+    // ==================== 7. JS - 데이터 동기화 및 상태 관리 ====================
+    window.returnToInitialScreen = function() {
+      closeAllModals();
+      selectedCategoryFilter = 'ALL';
+      selectedPortfolioTarget = 'ALL';
+      showAllCategories = false;
+      switchMobileTab('records');
+
+      if (!currentUser) {
+        switchAuthTab('signin');
+        document.getElementById('auth-screen').classList.remove('hidden');
+      } else {
+        renderAll();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+
+    window.updateSignupButtonState = function() {
+      const checked = document.getElementById('privacy-agree-checkbox').checked;
+      const btn = document.getElementById('signup-submit-btn');
+      if (checked) {
+        btn.disabled = false;
+        btn.textContent = '동의하고 회원가입';
+        btn.className = 'w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition';
+      } else {
+        btn.disabled = true;
+        btn.textContent = '동의 체크 후 회원가입';
+        btn.className = 'w-full py-3 rounded-xl bg-slate-300 text-slate-500 cursor-not-allowed font-bold text-sm shadow-sm transition';
+      }
+    };
+
+    window.updateWithdrawButtonState = function() {
+      const checked = document.getElementById('withdraw-agree-checkbox').checked;
+      const btn = document.getElementById('confirm-withdraw-btn');
+      if (checked) {
+        btn.disabled = false;
+        btn.className = 'px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold transition';
+      } else {
+        btn.disabled = true;
+        btn.className = 'px-4 py-2.5 rounded-xl bg-slate-300 text-slate-500 cursor-not-allowed text-xs font-extrabold transition';
+      }
+    };
+
+    window.togglePrivacyDetail = function() {
+      document.getElementById('privacy-detail-box').classList.toggle('hidden');
+    };
+
+    function applyRememberIdPreference(email, shouldRemember) {
+      if (shouldRemember && email) localStorage.setItem(STORAGE_KEY_REMEMBER_ID, email.trim().toLowerCase());
+      else localStorage.removeItem(STORAGE_KEY_REMEMBER_ID);
+    }
+
+    function syncLoginFormWithRememberedId() {
+      const rememberedId = localStorage.getItem(STORAGE_KEY_REMEMBER_ID) || '';
+      document.getElementById('signin-email').value = rememberedId;
+      document.getElementById('remember-id-checkbox').checked = !!rememberedId;
     }
 
     window.switchAuthTab = function(mode) {
@@ -861,26 +878,9 @@
       }
     };
 
-    window.setSummaryMode = function(enabled) {
-      useAiSummaryMode = enabled;
-      const aiBtn = document.getElementById('mode-ai-btn');
-      const rawBtn = document.getElementById('mode-raw-btn');
-      if (enabled) {
-        aiBtn.className = 'px-2.5 py-1 rounded-md bg-white text-indigo-700 font-bold text-xs shadow-sm transition';
-        rawBtn.className = 'px-2.5 py-1 rounded-md text-slate-600 font-semibold text-xs transition';
-      } else {
-        rawBtn.className = 'px-2.5 py-1 rounded-md bg-white text-slate-900 font-bold text-xs shadow-sm transition';
-        aiBtn.className = 'px-2.5 py-1 rounded-md text-slate-600 font-semibold text-xs transition';
-      }
-      renderPortfolioDocument();
-    };
-
     function loadLocalAccounts() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY_ACCOUNTS)) || {};
-      } catch (e) {
-        return {};
-      }
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY_ACCOUNTS)) || {}; }
+      catch (e) { return {}; }
     }
 
     function saveLocalAccounts(accounts) {
@@ -956,11 +956,7 @@
         retainUntil: profile.retain_until || null,
         restoredNotice,
         logs: (logRows || []).map(r => ({
-          id: r.id,
-          project: r.project,
-          category: r.category,
-          date: r.log_date,
-          memo: r.memo
+          id: r.id, project: r.project, category: r.category, date: r.log_date, memo: r.memo
         }))
       };
     }
@@ -995,24 +991,15 @@
     }
 
     async function autoSyncAccount(silent = true) {
-      if (!currentUser) return;
-      if (sb && !currentUser.isDemoLocal) {
-        const { data: { user } } = await sb.auth.getUser();
-        if (user) {
-          const refreshed = await ensureCloudProfile(user);
-          if (refreshed) {
-            currentUser = refreshed;
-            renderAll();
-            if (!silent) showSaveToast();
-          }
-        }
+      if (!currentUser || !sb || currentUser.isDemoLocal) return;
+      const { data: { user } } = await sb.auth.getUser();
+      if (!user) return;
+      const refreshed = await ensureCloudProfile(user);
+      if (refreshed) {
+        currentUser = refreshed;
+        renderAll();
+        if (!silent) showSaveToast();
       }
-    }
-
-    function showSaveToast() {
-      const indicator = document.getElementById('save-indicator');
-      indicator.classList.remove('opacity-0');
-      setTimeout(() => indicator.classList.add('opacity-0'), 1400);
     }
 
     function completeLogin(userObj) {
@@ -1050,20 +1037,25 @@
       }
     }
 
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
+    // ==================== 8. JS - 화면 렌더링 ====================
+    window.setSummaryMode = function(enabled) {
+      useAiSummaryMode = enabled;
+      const aiBtn = document.getElementById('mode-ai-btn');
+      const rawBtn = document.getElementById('mode-raw-btn');
+      if (enabled) {
+        aiBtn.className = 'px-2.5 py-1 rounded-md bg-white text-indigo-700 font-bold text-xs shadow-sm transition';
+        rawBtn.className = 'px-2.5 py-1 rounded-md text-slate-600 font-semibold text-xs transition';
+      } else {
+        rawBtn.className = 'px-2.5 py-1 rounded-md bg-white text-slate-900 font-bold text-xs shadow-sm transition';
+        aiBtn.className = 'px-2.5 py-1 rounded-md text-slate-600 font-semibold text-xs transition';
+      }
+      renderPortfolioDocument();
+    };
 
-    function getPeriodText(logs) {
-      if (!logs || logs.length === 0) return '-';
-      const dates = logs.map(l => l.date).sort();
-      const start = dates[0].replace(/-/g, '.');
-      const end = dates[dates.length - 1].replace(/-/g, '.');
-      return start === end ? start : `${start} ~ ${end}`;
+    function getAllKeywords(logs) {
+      const set = new Set();
+      logs.forEach(l => set.add(getLogKeyword(l)));
+      return [...set];
     }
 
     function renderAll() {
@@ -1094,16 +1086,9 @@
       renderPortfolioDocument();
     }
 
-    function getAllKeywords(logs) {
-      const set = new Set();
-      logs.forEach(l => set.add(getLogKeyword(l)));
-      return [...set];
-    }
-
     function renderCategoryFilterPills() {
       const container = document.getElementById('category-filter-pills');
-      const keywords = getAllKeywords(currentUser.logs);
-      const tabs = ['ALL', ...keywords];
+      const tabs = ['ALL', ...getAllKeywords(currentUser.logs)];
       container.innerHTML = tabs.map(kw => {
         const active = selectedCategoryFilter === kw;
         const label = kw === 'ALL' ? '전체' : kw;
@@ -1126,11 +1111,8 @@
     };
 
     window.toggleCategoryCollapse = function(kw) {
-      if (expandedCategorySet.has(kw)) {
-        expandedCategorySet.delete(kw);
-      } else {
-        expandedCategorySet.add(kw);
-      }
+      if (expandedCategorySet.has(kw)) expandedCategorySet.delete(kw);
+      else expandedCategorySet.add(kw);
       renderGroupedRecords();
     };
 
@@ -1155,19 +1137,14 @@
       const keywords = getAllKeywords(logs);
       const targetKeywords = selectedCategoryFilter === 'ALL' ? keywords : [selectedCategoryFilter];
       const isAllMode = selectedCategoryFilter === 'ALL';
-      const hiddenCount = isAllMode && !showAllCategories
-        ? Math.max(0, targetKeywords.length - CATEGORY_COLLAPSE_LIMIT)
-        : 0;
-      const visibleKeywords = isAllMode && !showAllCategories
-        ? targetKeywords.slice(0, CATEGORY_COLLAPSE_LIMIT)
-        : targetKeywords;
+      const hiddenCount = isAllMode && !showAllCategories ? Math.max(0, targetKeywords.length - CATEGORY_COLLAPSE_LIMIT) : 0;
+      const visibleKeywords = isAllMode && !showAllCategories ? targetKeywords.slice(0, CATEGORY_COLLAPSE_LIMIT) : targetKeywords;
 
       const cardsHtml = visibleKeywords.map((kw, idx) => {
         const kwLogs = logs.filter(l => l.keyword === kw);
         if (kwLogs.length === 0) return '';
 
         const isExpanded = !isAllMode || idx < CATEGORY_COLLAPSE_LIMIT || expandedCategorySet.has(kw);
-
         const byProject = {};
         kwLogs.forEach(item => {
           if (!byProject[item.project]) byProject[item.project] = [];
@@ -1245,11 +1222,8 @@
 
     window.deleteLogEntry = async function(id) {
       currentUser.logs = currentUser.logs.filter(l => l.id !== id);
-      if (sb && !currentUser.isDemoLocal) {
-        await sb.from('careerlog_logs').delete().eq('id', id);
-      } else {
-        await persistProfileUpdate();
-      }
+      if (sb && !currentUser.isDemoLocal) await sb.from('careerlog_logs').delete().eq('id', id);
+      else await persistProfileUpdate();
       renderAll();
     };
 
@@ -1424,7 +1398,7 @@
       }
     }
 
-    // ==================== 운영자 현황 ====================
+    // ==================== 9. JS - 운영자 콘솔 ====================
     window.inspectUserLogs = function(email) {
       inspectedAdminEmail = inspectedAdminEmail === email ? null : email;
       paintAdminTable();
@@ -1551,7 +1525,7 @@
       await triggerDownload(`careerlog_report_${getTodayStr()}.md`, lines.join('\n'), 'text/markdown;charset=utf-8', false);
     };
 
-    // ==================== 이벤트 바인딩 ====================
+    // ==================== 10. JS - 이벤트 바인딩 및 초기화 ====================
     document.addEventListener('DOMContentLoaded', async () => {
       document.getElementById('input-date').value = getTodayStr();
       syncLoginFormWithRememberedId();
@@ -1563,6 +1537,7 @@
         syncBadge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700';
       }
 
+      // 비밀번호 찾기
       const forgotModal = document.getElementById('forgot-password-modal');
       document.getElementById('open-forgot-password-btn').addEventListener('click', () => {
         document.getElementById('forgot-email').value = document.getElementById('signin-email').value.trim();
@@ -1594,10 +1569,7 @@
           } else {
             const accounts = loadLocalAccounts();
             const user = accounts[email];
-            if (!user) {
-              setModalFeedback('forgot-feedback', '등록된 계정이 없습니다.', true);
-              return;
-            }
+            if (!user) { setModalFeedback('forgot-feedback', '등록된 계정이 없습니다.', true); return; }
             const tempPw = generateLocalTempPassword();
             user.passwordHash = await hashPassword(tempPw);
             user.mustChangePassword = true;
@@ -1619,6 +1591,7 @@
         setModalFeedback('forgot-feedback', error ? error.message : '재설정 링크를 발송했습니다.', !!error);
       });
 
+      // 비밀번호 변경
       const changePwModal = document.getElementById('change-password-modal');
       document.getElementById('open-change-password-btn').addEventListener('click', () => {
         if (!currentUser) return;
@@ -1634,19 +1607,13 @@
         if (!currentUser) return;
         const pw = document.getElementById('new-password').value;
         const pwConfirm = document.getElementById('new-password-confirm').value;
-        if (pw !== pwConfirm) {
-          setModalFeedback('change-password-feedback', '비밀번호가 일치하지 않습니다.', true);
-          return;
-        }
+        if (pw !== pwConfirm) { setModalFeedback('change-password-feedback', '비밀번호가 일치하지 않습니다.', true); return; }
         const btn = document.getElementById('change-password-submit-btn');
         btn.disabled = true;
         try {
           if (sb && !currentUser.isDemoLocal) {
             const { error } = await sb.auth.updateUser({ password: pw });
-            if (error) {
-              setModalFeedback('change-password-feedback', error.message, true);
-              return;
-            }
+            if (error) { setModalFeedback('change-password-feedback', error.message, true); return; }
           } else {
             const accounts = loadLocalAccounts();
             const target = accounts[currentUser.email] || currentUser;
@@ -1663,12 +1630,10 @@
         }
       });
 
+      // 회원가입 / 로그인 / 체험
       document.getElementById('signup-form').addEventListener('submit', async (e) => {
         e.preventDefault();
-        if (!document.getElementById('privacy-agree-checkbox').checked) {
-          showAuthError('동의에 체크해 주세요.');
-          return;
-        }
+        if (!document.getElementById('privacy-agree-checkbox').checked) { showAuthError('동의에 체크해 주세요.'); return; }
         const name = document.getElementById('signup-name').value.trim();
         const gender = document.getElementById('signup-gender').value;
         const email = document.getElementById('signup-email').value.trim().toLowerCase();
@@ -1748,6 +1713,7 @@
         });
       });
 
+      // 드롭다운 / 프로필 / 로그아웃 / 탈퇴
       const userDropdown = document.getElementById('user-dropdown');
       document.getElementById('user-menu-btn').addEventListener('click', (e) => {
         e.stopPropagation();
@@ -1813,6 +1779,7 @@
         document.getElementById('auth-screen').classList.remove('hidden');
       });
 
+      // 기록 입력 (Enter 제출, Shift+Enter 줄바꿈)
       const memoTextarea = document.getElementById('input-memo');
       memoTextarea.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' && !e.shiftKey) {
@@ -1853,6 +1820,7 @@
         }
       });
 
+      // 포트폴리오 & 내보내기
       document.getElementById('portfolio-target-select').addEventListener('change', (e) => {
         selectedPortfolioTarget = e.target.value;
         renderPortfolioDocument();
@@ -1869,9 +1837,11 @@
         alert('복사되었습니다.');
       });
 
+      // 모바일 탭
       document.getElementById('mobile-tab-records').addEventListener('click', () => switchMobileTab('records'));
       document.getElementById('mobile-tab-portfolio').addEventListener('click', () => switchMobileTab('portfolio'));
 
+      // 결제 / 체험
       const billingModal = document.getElementById('billing-modal');
       document.getElementById('open-billing-btn').addEventListener('click', () => {
         const isPro = currentUser && (currentUser.isTrialing || currentUser.paidPlan === 'pro_trial');
@@ -1901,6 +1871,7 @@
         renderAll();
       });
 
+      // 운영자 모달
       const adminModal = document.getElementById('admin-modal');
       document.getElementById('open-admin-btn').addEventListener('click', async () => {
         adminModal.classList.remove('hidden');
@@ -1908,6 +1879,7 @@
       });
       document.getElementById('close-admin-btn').addEventListener('click', () => adminModal.classList.add('hidden'));
 
+      // 세션 복원 & 자동 동기화
       if (sb) {
         const { data: { session } } = await sb.auth.getSession();
         if (session && session.user) {

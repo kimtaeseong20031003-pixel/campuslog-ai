@@ -93,7 +93,7 @@
         </button>
       </form>
 
-      <!-- 1-B. 회원가입 폼 (특정 인물 연상 예시 없음) -->
+      <!-- 1-B. 회원가입 폼 -->
       <form id="signup-form" class="hidden mt-4 space-y-3">
         <div class="grid grid-cols-2 gap-2.5">
           <div>
@@ -177,7 +177,7 @@
     </div>
   </div>
 
-  <!-- ==================== 1-C. 비밀번호 찾기 (임시 비밀번호 발송) 모달 ==================== -->
+  <!-- ==================== 1-C. 비밀번호 찾기 모달 ==================== -->
   <div id="forgot-password-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 no-print">
     <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
       <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
@@ -272,8 +272,8 @@
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
 
     <!-- 3-1. 실시간 활동 기록 바 -->
-    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 no-print">
-      <div class="flex items-center justify-between gap-2 mb-3">
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 no-print">
+      <div class="flex items-center justify-between gap-2 mb-3.5">
         <div class="flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
           <h2 class="font-bold text-sm sm:text-base text-slate-900">실시간 활동 기록</h2>
@@ -283,28 +283,35 @@
 
       <p id="log-feedback-msg" class="hidden mb-3 px-3 py-2 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold"></p>
 
-      <form id="quick-log-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-        <div class="sm:col-span-3">
-          <input type="text" id="input-project" list="project-datalist" required
-            placeholder="프로젝트명"
-            class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          <datalist id="project-datalist"></datalist>
+      <form id="quick-log-form" class="space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+          <div class="sm:col-span-8">
+            <label for="input-project" class="block text-[11px] font-semibold text-slate-500 mb-1">프로젝트 / 활동명</label>
+            <input type="text" id="input-project" required autocomplete="off"
+              placeholder="예: 초록마을 살리기"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+
+          <div class="sm:col-span-4">
+            <label for="input-date" class="block text-[11px] font-semibold text-slate-500 mb-1">날짜</label>
+            <input type="date" id="input-date" required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
         </div>
 
-        <div class="sm:col-span-2">
-          <input type="date" id="input-date" required
-            class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-        </div>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-end gap-2.5">
+          <div class="flex-1">
+            <div class="flex items-center justify-between mb-1">
+              <label for="input-memo" class="text-[11px] font-semibold text-slate-500">활동 내용</label>
+              <span class="text-[11px] text-slate-400">Enter 기록 · Shift+Enter 줄바꿈</span>
+            </div>
+            <textarea id="input-memo" rows="4" required
+              placeholder="활동을 기록해주세요"
+              class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm leading-relaxed resize-y min-h-[104px] focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          </div>
 
-        <div class="sm:col-span-6">
-          <input type="text" id="input-memo" required
-            placeholder="활동을 기록해주세요"
-            class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-        </div>
-
-        <div class="sm:col-span-1">
           <button type="submit" id="record-submit-btn"
-            class="w-full h-full py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white font-bold text-sm transition">
+            class="sm:w-28 sm:h-[104px] py-3 px-4 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white font-bold text-sm transition shrink-0">
             기록
           </button>
         </div>
@@ -325,7 +332,7 @@
 
     <!-- 3-2. 하단 2단 작업 공간 -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <section id="records-panel" class="lg:col-span-6 space-y-4 no-print">
+      <section id="records-panel" class="lg:col-span-6 space-y-4 no-print min-w-0">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="font-extrabold text-base text-slate-900">카테고리별 묶음 정리</h3>
           <div id="category-filter-pills" class="flex flex-wrap gap-1.5"></div>
@@ -333,7 +340,7 @@
         <div id="grouped-records-container" class="space-y-4"></div>
       </section>
 
-      <section id="portfolio-panel" class="hidden lg:block lg:col-span-6 space-y-3">
+      <section id="portfolio-panel" class="hidden lg:block lg:col-span-6 space-y-3 min-w-0">
         <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 space-y-3 no-print">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2 flex-1 min-w-[190px]">
@@ -375,7 +382,7 @@
           </div>
         </div>
 
-        <article id="portfolio-print-area" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6"></article>
+        <article id="portfolio-print-area" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6 break-words"></article>
       </section>
     </div>
   </main>
@@ -619,9 +626,11 @@
       '플랫폼', '서비스', '시스템', '앱', '웹', '리뉴얼', '추진', '진행'
     ]);
 
-    const STORAGE_KEY_ACCOUNTS = 'careerlog_accounts_v11';
-    const STORAGE_KEY_SESSION = 'careerlog_session_v11';
-    const STORAGE_KEY_REMEMBER_ID = 'careerlog_remember_id_v11';
+    const CATEGORY_COLLAPSE_LIMIT = 3;
+
+    const STORAGE_KEY_ACCOUNTS = 'careerlog_accounts_v13';
+    const STORAGE_KEY_SESSION = 'careerlog_session_v13';
+    const STORAGE_KEY_REMEMBER_ID = 'careerlog_remember_id_v13';
 
     let currentUser = null;
     let selectedCategoryFilter = 'ALL';
@@ -629,6 +638,8 @@
     let useAiSummaryMode = true;
     let inspectedAdminEmail = null;
     let cachedAdminConsumers = [];
+    let showAllCategories = false;
+    const expandedCategorySet = new Set();
 
     function isAdminUser(user) {
       return !!(user && String(user.role || '').toLowerCase() === 'admin');
@@ -663,7 +674,6 @@
       return [dept, grade].map(s => String(s || '').trim()).filter(Boolean).join('/');
     }
 
-    // 프로젝트명에서 핵심 단어 추출 (예: '초록마을 살리기' -> '초록마을')
     function extractCoreKeyword(projectName) {
       const clean = String(projectName || '')
         .replace(/[\[\](){}<>·/\\_-]+/g, ' ')
@@ -674,7 +684,6 @@
       const tokens = clean.split(' ').filter(Boolean);
       const filtered = tokens.filter(tok => !STOPWORDS.has(tok));
       if (filtered.length > 0) {
-        // 접미 동사/명사 제거 (예: '초록마을구축' -> '초록마을')
         const trimmed = filtered[0].replace(/(살리기|만들기|구축|개발|기획|준비|운영|개선|프로젝트|스터디)$/g, '');
         return trimmed || filtered[0];
       }
@@ -693,11 +702,11 @@
       document.getElementById('user-dropdown').classList.add('hidden');
     }
 
-    // 상단 로고/이름 클릭 시 초기 화면으로 이동
     window.returnToInitialScreen = function() {
       closeAllModals();
       selectedCategoryFilter = 'ALL';
       selectedPortfolioTarget = 'ALL';
+      showAllCategories = false;
       switchMobileTab('records');
 
       if (!currentUser) {
@@ -822,7 +831,7 @@
 
     function generateProjectSummary(projectName, keyword, items) {
       const count = items.length;
-      const polished = items.map(i => polishMemoForPortfolio(i.memo));
+      const polished = items.map(i => polishMemoForPortfolio(i.memo).replace(/\n+/g, ' '));
       if (count === 1) {
         return `[${keyword} · ${projectName}] ${polished[0]}`;
       }
@@ -985,7 +994,6 @@
       }
     }
 
-    // 자동 동기화
     async function autoSyncAccount(silent = true) {
       if (!currentUser) return;
       if (sb && !currentUser.isDemoLocal) {
@@ -1010,6 +1018,8 @@
     function completeLogin(userObj) {
       currentUser = userObj;
       showLogFeedback('');
+      showAllCategories = false;
+      expandedCategorySet.clear();
 
       if (!sb || userObj.isDemoLocal) {
         const accounts = loadLocalAccounts();
@@ -1078,11 +1088,6 @@
         billingBtn.className = 'inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition';
       }
 
-      const uniqueProjects = [...new Set(currentUser.logs.map(l => l.project))];
-      document.getElementById('project-datalist').innerHTML = uniqueProjects
-        .map(p => `<option value="${escapeHtml(p)}">`)
-        .join('');
-
       renderCategoryFilterPills();
       renderGroupedRecords();
       renderPortfolioTargetSelect();
@@ -1115,7 +1120,22 @@
 
     window.setCategoryFilter = function(kw) {
       selectedCategoryFilter = kw;
+      if (kw !== 'ALL') expandedCategorySet.add(kw);
       renderCategoryFilterPills();
+      renderGroupedRecords();
+    };
+
+    window.toggleCategoryCollapse = function(kw) {
+      if (expandedCategorySet.has(kw)) {
+        expandedCategorySet.delete(kw);
+      } else {
+        expandedCategorySet.add(kw);
+      }
+      renderGroupedRecords();
+    };
+
+    window.toggleAllCategories = function() {
+      showAllCategories = !showAllCategories;
       renderGroupedRecords();
     };
 
@@ -1134,10 +1154,19 @@
 
       const keywords = getAllKeywords(logs);
       const targetKeywords = selectedCategoryFilter === 'ALL' ? keywords : [selectedCategoryFilter];
+      const isAllMode = selectedCategoryFilter === 'ALL';
+      const hiddenCount = isAllMode && !showAllCategories
+        ? Math.max(0, targetKeywords.length - CATEGORY_COLLAPSE_LIMIT)
+        : 0;
+      const visibleKeywords = isAllMode && !showAllCategories
+        ? targetKeywords.slice(0, CATEGORY_COLLAPSE_LIMIT)
+        : targetKeywords;
 
-      container.innerHTML = targetKeywords.map(kw => {
+      const cardsHtml = visibleKeywords.map((kw, idx) => {
         const kwLogs = logs.filter(l => l.keyword === kw);
         if (kwLogs.length === 0) return '';
+
+        const isExpanded = !isAllMode || idx < CATEGORY_COLLAPSE_LIMIT || expandedCategorySet.has(kw);
 
         const byProject = {};
         kwLogs.forEach(item => {
@@ -1148,29 +1177,29 @@
         const projectCardsHtml = Object.entries(byProject).map(([projName, projLogs]) => {
           projLogs.sort((a, b) => a.date.localeCompare(b.date));
           const itemsHtml = projLogs.map(entry => `
-            <li class="flex items-start justify-between gap-2 py-2 border-t border-slate-100 first:border-t-0 group">
-              <div class="flex items-start gap-2.5 text-xs">
+            <li class="flex items-start justify-between gap-2 py-2.5 border-t border-slate-100 first:border-t-0 group">
+              <div class="flex items-start gap-2.5 text-xs min-w-0 flex-1">
                 <span class="font-mono font-semibold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded shrink-0">
                   ${entry.date.slice(5).replace('-', '.')}
                 </span>
-                <span class="text-slate-700 leading-relaxed">${escapeHtml(entry.memo)}</span>
+                <span class="text-slate-700 leading-relaxed whitespace-pre-wrap break-words min-w-0 flex-1">${escapeHtml(entry.memo)}</span>
               </div>
               <button type="button" onclick="deleteLogEntry('${entry.id}')"
-                class="text-slate-300 hover:text-rose-500 text-xs px-1 opacity-0 group-hover:opacity-100 transition">
+                class="text-slate-300 hover:text-rose-500 text-xs px-1 opacity-0 group-hover:opacity-100 transition shrink-0">
                 삭제
               </button>
             </li>
           `).join('');
 
           return `
-            <div class="rounded-xl bg-slate-50/80 border border-slate-200/80 p-3.5 space-y-2">
+            <div class="rounded-xl bg-slate-50/80 border border-slate-200/80 p-3.5 space-y-2 min-w-0">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h4 class="font-bold text-sm text-slate-900">${escapeHtml(projName)}</h4>
+                <div class="min-w-0">
+                  <h4 class="font-bold text-sm text-slate-900 break-words">${escapeHtml(projName)}</h4>
                   <p class="text-[11px] font-medium text-slate-500">${getPeriodText(projLogs)} · ${projLogs.length}회</p>
                 </div>
                 <button type="button" onclick="selectPortfolioForProject('${escapeHtml(projName)}')"
-                  class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-indigo-400 hover:text-indigo-600 text-[11px] font-bold text-slate-700 transition">
+                  class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:border-indigo-400 hover:text-indigo-600 text-[11px] font-bold text-slate-700 transition shrink-0">
                   포트폴리오 보기
                 </button>
               </div>
@@ -1180,21 +1209,38 @@
         }).join('');
 
         return `
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-3">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold">${escapeHtml(kw)}</span>
-                <span class="text-xs font-semibold text-slate-500">${getPeriodText(kwLogs)}</span>
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-3 min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold shrink-0">${escapeHtml(kw)}</span>
+                <span class="text-xs font-semibold text-slate-500">${kwLogs.length}건 · ${getPeriodText(kwLogs)}</span>
               </div>
-              <button type="button" onclick="selectPortfolioForKeyword('${escapeHtml(kw)}')"
-                class="text-xs font-bold text-indigo-600 hover:underline">
-                묶음 출력
-              </button>
+              <div class="flex items-center gap-3">
+                <button type="button" onclick="selectPortfolioForKeyword('${escapeHtml(kw)}')"
+                  class="text-xs font-bold text-indigo-600 hover:underline">
+                  묶음 출력
+                </button>
+                <button type="button" onclick="toggleCategoryCollapse('${escapeHtml(kw)}')"
+                  class="text-xs font-semibold text-slate-500 hover:text-slate-900">
+                  ${isExpanded ? '접기' : '펼치기'}
+                </button>
+              </div>
             </div>
-            <div class="space-y-3">${projectCardsHtml}</div>
+            ${isExpanded ? `<div class="space-y-3">${projectCardsHtml}</div>` : ''}
           </div>
         `;
       }).join('');
+
+      const overflowToggleHtml = isAllMode && targetKeywords.length > CATEGORY_COLLAPSE_LIMIT
+        ? `
+          <button type="button" onclick="toggleAllCategories()"
+            class="w-full py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 transition">
+            ${showAllCategories ? `카테고리 접기 (상위 ${CATEGORY_COLLAPSE_LIMIT}개만 보기)` : `나머지 ${hiddenCount}개 카테고리 펼치기`}
+          </button>
+        `
+        : '';
+
+      container.innerHTML = cardsHtml + overflowToggleHtml;
     }
 
     window.deleteLogEntry = async function(id) {
@@ -1281,27 +1327,27 @@
         const period = getPeriodText(group.items);
         const summary = generateProjectSummary(group.project, group.keyword, group.items);
         const bulletList = group.items.map(item => `
-          <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
+          <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 min-w-0">
             <span class="font-mono text-xs font-semibold text-slate-500 shrink-0 mt-0.5">${item.date.replace(/-/g, '.')}</span>
-            <span>${escapeHtml(useAiSummaryMode ? polishMemoForPortfolio(item.memo) : item.memo)}</span>
+            <span class="whitespace-pre-wrap break-words min-w-0 flex-1">${escapeHtml(useAiSummaryMode ? polishMemoForPortfolio(item.memo) : item.memo)}</span>
           </li>
         `).join('');
 
         return `
-          <div class="border-l-2 border-indigo-600 pl-4 space-y-2.5">
+          <div class="border-l-2 border-indigo-600 pl-4 space-y-2.5 min-w-0">
             <div class="flex flex-wrap items-center justify-between gap-1">
-              <div class="flex items-center gap-2">
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700">${escapeHtml(group.keyword)}</span>
-                <h4 class="font-extrabold text-base text-slate-900">${escapeHtml(group.project)}</h4>
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 shrink-0">${escapeHtml(group.keyword)}</span>
+                <h4 class="font-extrabold text-base text-slate-900 break-words">${escapeHtml(group.project)}</h4>
               </div>
               <span class="text-xs font-semibold text-slate-500">${period} (${group.items.length})</span>
             </div>
             ${useAiSummaryMode ? `
-              <div class="rounded-xl bg-indigo-50/70 border border-indigo-100 px-3.5 py-2 text-xs text-indigo-950">
+              <div class="rounded-xl bg-indigo-50/70 border border-indigo-100 px-3.5 py-2 text-xs text-indigo-950 break-words">
                 ${escapeHtml(summary)}
               </div>
             ` : ''}
-            <ul class="space-y-1.5">${bulletList}</ul>
+            <ul class="space-y-2">${bulletList}</ul>
           </div>
         `;
       }).join('');
@@ -1310,7 +1356,7 @@
         <div class="border-b border-slate-200 pb-5 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p class="text-xs font-bold text-indigo-600 uppercase tracking-wider mb-1">CAREERLOG</p>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">${escapeHtml(title)}</h2>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 break-words">${escapeHtml(title)}</h2>
           </div>
           <div class="text-right text-xs text-slate-600 space-y-0.5">
             <p class="font-bold text-slate-900 text-sm">${escapeHtml(currentUser.name)}</p>
@@ -1456,7 +1502,7 @@
             <h4 class="font-extrabold text-sm text-slate-900">${escapeHtml(inspectedUser.name)} (${escapeHtml(inspectedUser.email)})</h4>
             <ul class="divide-y divide-amber-200/60 text-xs">
               ${(inspectedUser.logs || []).map(l => `
-                <li class="py-1.5"><span class="font-mono text-indigo-600 mr-2">${escapeHtml(l.date)}</span><strong>[${escapeHtml(getLogKeyword(l))} · ${escapeHtml(l.project)}]</strong> ${escapeHtml(l.memo)}</li>
+                <li class="py-1.5 whitespace-pre-wrap break-words"><span class="font-mono text-indigo-600 mr-2">${escapeHtml(l.date)}</span><strong>[${escapeHtml(getLogKeyword(l))} · ${escapeHtml(l.project)}]</strong> ${escapeHtml(l.memo)}</li>
               `).join('') || '<li class="py-1.5 text-slate-500">기록 없음</li>'}
             </ul>
           </div>
@@ -1517,7 +1563,6 @@
         syncBadge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700';
       }
 
-      // 비밀번호 찾기
       const forgotModal = document.getElementById('forgot-password-modal');
       document.getElementById('open-forgot-password-btn').addEventListener('click', () => {
         document.getElementById('forgot-email').value = document.getElementById('signin-email').value.trim();
@@ -1574,7 +1619,6 @@
         setModalFeedback('forgot-feedback', error ? error.message : '재설정 링크를 발송했습니다.', !!error);
       });
 
-      // 로그인 후 비밀번호 변경
       const changePwModal = document.getElementById('change-password-modal');
       document.getElementById('open-change-password-btn').addEventListener('click', () => {
         if (!currentUser) return;
@@ -1619,7 +1663,6 @@
         }
       });
 
-      // 회원가입
       document.getElementById('signup-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         if (!document.getElementById('privacy-agree-checkbox').checked) {
@@ -1662,7 +1705,6 @@
         }
       });
 
-      // 로그인
       document.getElementById('signin-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         const email = document.getElementById('signin-email').value.trim().toLowerCase();
@@ -1694,7 +1736,6 @@
         }
       });
 
-      // 체험 계정
       document.getElementById('demo-login-btn').addEventListener('click', () => {
         completeLogin({
           id: 'demo_local', isDemoLocal: true, email: 'demo@careerlog.kr',
@@ -1702,12 +1743,11 @@
           privacyAgreedAt: getTodayStr(), isTrialing: false, paidPlan: 'free',
           downloadCount: 0, isDeleted: false,
           logs: [
-            { id: 'd1', project: '초록마을 살리기', category: '초록마을', date: getTodayStr(), memo: '주민 인터뷰 및 현수막 시안 정리' }
+            { id: 'd1', project: '초록마을 살리기', category: '초록마을', date: getTodayStr(), memo: '주민 인터뷰 및 현수막 시안 정리\n다음 주 피드백 반영 예정' }
           ]
         });
       });
 
-      // 드롭다운 / 프로필 / 로그아웃 / 탈퇴
       const userDropdown = document.getElementById('user-dropdown');
       document.getElementById('user-menu-btn').addEventListener('click', (e) => {
         e.stopPropagation();
@@ -1773,14 +1813,21 @@
         document.getElementById('auth-screen').classList.remove('hidden');
       });
 
-      // 활동 기록 저장 (핵심 단어 자동 생성)
+      const memoTextarea = document.getElementById('input-memo');
+      memoTextarea.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          document.getElementById('quick-log-form').requestSubmit();
+        }
+      });
+
       document.getElementById('quick-log-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         if (!currentUser) return;
         showLogFeedback('');
         const project = document.getElementById('input-project').value.trim();
         const date = document.getElementById('input-date').value;
-        const memo = document.getElementById('input-memo').value.trim();
+        const memo = memoTextarea.value.trim();
         const category = extractCoreKeyword(project);
         if (!project || !date || !memo) return;
 
@@ -1798,7 +1845,7 @@
             currentUser.logs.push({ id: 'log_' + Date.now(), project, category, date, memo });
             await persistProfileUpdate();
           }
-          document.getElementById('input-memo').value = '';
+          memoTextarea.value = '';
           showSaveToast();
           renderAll();
         } finally {
@@ -1806,7 +1853,6 @@
         }
       });
 
-      // 포트폴리오 내보내기
       document.getElementById('portfolio-target-select').addEventListener('change', (e) => {
         selectedPortfolioTarget = e.target.value;
         renderPortfolioDocument();
@@ -1826,7 +1872,6 @@
       document.getElementById('mobile-tab-records').addEventListener('click', () => switchMobileTab('records'));
       document.getElementById('mobile-tab-portfolio').addEventListener('click', () => switchMobileTab('portfolio'));
 
-      // 결제 모달
       const billingModal = document.getElementById('billing-modal');
       document.getElementById('open-billing-btn').addEventListener('click', () => {
         const isPro = currentUser && (currentUser.isTrialing || currentUser.paidPlan === 'pro_trial');
@@ -1856,7 +1901,6 @@
         renderAll();
       });
 
-      // 운영자 모달
       const adminModal = document.getElementById('admin-modal');
       document.getElementById('open-admin-btn').addEventListener('click', async () => {
         adminModal.classList.remove('hidden');
@@ -1864,7 +1908,6 @@
       });
       document.getElementById('close-admin-btn').addEventListener('click', () => adminModal.classList.add('hidden'));
 
-      // 초기 세션 로드 + 자동 동기화
       if (sb) {
         const { data: { session } } = await sb.auth.getSession();
         if (session && session.user) {

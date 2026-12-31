@@ -12,7 +12,7 @@
     @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&display=swap');
     body {
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
-      background-color: #f8fafc;
+      background-color: #f6f7fb;
       color: #0f172a;
     }
     @media print {
@@ -31,7 +31,7 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col antialiased">
 
   <!-- ==================== 2. 인증 화면 & 비밀번호 찾기 ==================== -->
   <div id="auth-screen" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
@@ -215,34 +215,34 @@
   </div>
 
   <!-- ==================== 3. 상단 내비게이션 ==================== -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 no-print">
-    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
-      <button type="button" onclick="returnToInitialScreen()" class="flex items-center gap-2 text-left group">
-        <div class="w-8 h-8 rounded-lg bg-indigo-600 group-hover:bg-indigo-700 text-white flex items-center justify-center font-extrabold text-sm transition">CL</div>
-        <div class="flex items-center gap-1.5">
-          <span class="font-extrabold text-base text-slate-900 group-hover:text-indigo-600 transition">CareerLog</span>
-          <span id="plan-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">무료 플랜</span>
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
+      <button type="button" onclick="returnToInitialScreen()" class="flex items-center gap-2.5 text-left group">
+        <div class="w-8 h-8 rounded-lg bg-slate-900 group-hover:bg-indigo-600 text-white flex items-center justify-center font-extrabold text-sm transition">CL</div>
+        <div class="flex items-center gap-2">
+          <span class="font-extrabold text-[15px] tracking-tight text-slate-900 group-hover:text-indigo-600 transition">CareerLog</span>
+          <span id="plan-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">무료</span>
         </div>
       </button>
 
       <div class="flex items-center gap-1.5 sm:gap-2">
         <button id="open-admin-btn" type="button"
-          class="hidden items-center gap-1 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold shadow-sm transition">
+          class="hidden items-center gap-1 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold transition">
           운영자 데이터
         </button>
 
         <button id="open-billing-btn" type="button"
-          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">
+          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
           1개월 무료 체험
         </button>
 
         <div class="relative">
           <button id="user-menu-btn" type="button"
-            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-800 transition">
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-800 transition">
             <span id="header-user-name">계정</span>
             <span class="text-slate-400">▾</span>
           </button>
-          <div id="user-dropdown" class="hidden absolute right-0 mt-1.5 w-64 bg-white rounded-xl shadow-lg border border-slate-200 p-3 z-40 space-y-1.5">
+          <div id="user-dropdown" class="hidden absolute right-0 mt-1.5 w-64 bg-white rounded-xl shadow-lg border border-slate-200 p-3 z-40 space-y-1">
             <div class="border-b border-slate-100 pb-2 mb-1">
               <p id="dropdown-user-name" class="text-xs font-bold text-slate-900"></p>
               <p id="dropdown-user-email" class="text-[11px] text-slate-500 truncate"></p>
@@ -271,51 +271,52 @@
   </header>
 
   <!-- ==================== 4. 메인 작업 영역 ==================== -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 space-y-7">
 
-    <!-- 4-1. 실시간 활동 기록 바 -->
-    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 no-print">
-      <div class="flex items-center justify-between gap-2 mb-3.5">
-        <div class="flex items-center gap-2">
+    <!-- 4-1. 실시간 활동 기록 카드 (정갈한 헤더 액션 + 넓은 입력란) -->
+    <section class="bg-white rounded-2xl border border-slate-200/90 shadow-[0_1px_2px_rgba(15,23,42,0.04)] overflow-hidden no-print">
+      <div class="px-5 sm:px-6 py-3.5 border-b border-slate-100 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          <h2 class="font-bold text-sm sm:text-base text-slate-900">실시간 활동 기록</h2>
+          <h2 class="font-bold text-sm text-slate-900 tracking-tight">실시간 활동 기록</h2>
+          <span id="save-indicator" class="text-[11px] font-semibold text-emerald-600 opacity-0 transition-opacity">저장됨</span>
         </div>
-        <span id="save-indicator" class="text-xs font-medium text-emerald-600 opacity-0 transition-opacity">저장됨</span>
+        <button type="submit" form="quick-log-form" id="record-submit-btn"
+          class="h-8 px-4 rounded-lg bg-slate-900 hover:bg-indigo-600 text-white font-semibold text-xs transition shrink-0">
+          기록하기
+        </button>
       </div>
 
-      <p id="log-feedback-msg" class="hidden mb-3 px-3 py-2 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold"></p>
+      <div class="p-5 sm:p-6">
+        <p id="log-feedback-msg" class="hidden mb-3.5 px-3 py-2 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold"></p>
 
-      <form id="quick-log-form" class="space-y-3">
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-          <div class="sm:col-span-8">
-            <label for="input-project" class="block text-[11px] font-semibold text-slate-500 mb-1">프로젝트 / 활동명</label>
-            <input type="text" id="input-project" required autocomplete="off"
-              placeholder="예: 초록마을 살리기"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <form id="quick-log-form" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5">
+            <div class="sm:col-span-8">
+              <label for="input-project" class="block text-xs font-semibold text-slate-600 mb-1.5">프로젝트 / 활동명</label>
+              <input type="text" id="input-project" required autocomplete="off"
+                placeholder="예: 초록마을 살리기"
+                class="w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50/40 focus:bg-white text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition" />
+            </div>
+
+            <div class="sm:col-span-4">
+              <label for="input-date" class="block text-xs font-semibold text-slate-600 mb-1.5">날짜</label>
+              <input type="date" id="input-date" required
+                class="w-full h-10 px-3.5 rounded-xl border border-slate-200 bg-slate-50/40 focus:bg-white text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition" />
+            </div>
           </div>
 
-          <div class="sm:col-span-4">
-            <label for="input-date" class="block text-[11px] font-semibold text-slate-500 mb-1">날짜</label>
-            <input type="date" id="input-date" required
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <label for="input-memo" class="text-xs font-semibold text-slate-600">활동 내용</label>
+              <span class="text-[11px] text-slate-400">Enter 기록 · Shift+Enter 줄바꿈</span>
+            </div>
+            <textarea id="input-memo" rows="4" required
+              placeholder="오늘 진행한 회의, 결과물, 배운 점 등을 자유롭게 적어주세요."
+              class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/40 focus:bg-white text-sm text-slate-900 placeholder:text-slate-400 leading-relaxed resize-y min-h-[112px] focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition"></textarea>
           </div>
-        </div>
-
-        <div class="space-y-2">
-          <label for="input-memo" class="block text-[11px] font-semibold text-slate-500">활동 내용</label>
-          <textarea id="input-memo" rows="4" required
-            placeholder="활동을 기록해주세요"
-            class="w-full px-3.5 py-3 rounded-xl border border-slate-300 text-sm leading-relaxed resize-y min-h-[104px] focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
-
-          <div class="flex items-center justify-between gap-3 pt-0.5">
-            <span class="text-[11px] text-slate-400">Enter 기록 · Shift+Enter 줄바꿈</span>
-            <button type="submit" id="record-submit-btn"
-              class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white font-bold text-xs sm:text-sm transition shrink-0">
-              기록
-            </button>
-          </div>
-        </div>
-      </form>
+        </form>
+      </div>
     </section>
 
     <!-- 모바일 전용 탭 전환 -->
@@ -334,19 +335,19 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <section id="records-panel" class="lg:col-span-6 space-y-4 no-print min-w-0">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="font-extrabold text-base text-slate-900">카테고리별 묶음 정리</h3>
+          <h3 class="font-extrabold text-[15px] text-slate-900 tracking-tight">카테고리별 묶음 정리</h3>
           <div id="category-filter-pills" class="flex flex-wrap gap-1.5"></div>
         </div>
-        <div id="grouped-records-container" class="space-y-4"></div>
+        <div id="grouped-records-container" class="space-y-3.5"></div>
       </section>
 
-      <section id="portfolio-panel" class="hidden lg:block lg:col-span-6 space-y-3 min-w-0">
-        <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 space-y-3 no-print">
+      <section id="portfolio-panel" class="hidden lg:block lg:col-span-6 space-y-3.5 min-w-0">
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-4 space-y-3 no-print">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2 flex-1 min-w-[190px]">
-              <label for="portfolio-target-select" class="text-xs font-bold text-slate-600 whitespace-nowrap">대상:</label>
+              <label for="portfolio-target-select" class="text-xs font-bold text-slate-600 whitespace-nowrap">대상</label>
               <select id="portfolio-target-select"
-                class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                class="w-full h-9 px-3 rounded-lg border border-slate-200 text-xs font-semibold bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30">
               </select>
             </div>
 
@@ -362,27 +363,27 @@
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center justify-end gap-1.5 pt-2 border-t border-slate-100">
+          <div class="flex flex-wrap items-center justify-end gap-1.5 pt-2.5 border-t border-slate-100">
             <button type="button" id="btn-download-pdf"
-              class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+              class="h-8 px-3 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
               PDF 저장
             </button>
             <button type="button" id="btn-download-md"
-              class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
+              class="h-8 px-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
               .md
             </button>
             <button type="button" id="btn-download-txt"
-              class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
+              class="h-8 px-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition">
               .txt
             </button>
             <button type="button" id="btn-copy-portfolio"
-              class="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
+              class="h-8 px-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">
               복사
             </button>
           </div>
         </div>
 
-        <article id="portfolio-print-area" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6 break-words"></article>
+        <article id="portfolio-print-area" class="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 space-y-6 break-words"></article>
       </section>
     </div>
   </main>
@@ -629,9 +630,9 @@
 
     const CATEGORY_COLLAPSE_LIMIT = 3;
 
-    const STORAGE_KEY_ACCOUNTS = 'careerlog_accounts_v13';
-    const STORAGE_KEY_SESSION = 'careerlog_session_v13';
-    const STORAGE_KEY_REMEMBER_ID = 'careerlog_remember_id_v13';
+    const STORAGE_KEY_ACCOUNTS = 'careerlog_accounts_v14';
+    const STORAGE_KEY_SESSION = 'careerlog_session_v14';
+    const STORAGE_KEY_REMEMBER_ID = 'careerlog_remember_id_v14';
 
     let currentUser = null;
     let selectedCategoryFilter = 'ALL';
@@ -1072,12 +1073,12 @@
         planBadge.textContent = 'PRO';
         planBadge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
         billingBtn.textContent = 'PRO 관리';
-        billingBtn.className = 'inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition';
+        billingBtn.className = 'inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition';
       } else {
         planBadge.textContent = '무료';
         planBadge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600';
         billingBtn.textContent = '1개월 무료 체험';
-        billingBtn.className = 'inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition';
+        billingBtn.className = 'inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition';
       }
 
       renderCategoryFilterPills();
@@ -1169,7 +1170,7 @@
           `).join('');
 
           return `
-            <div class="rounded-xl bg-slate-50/80 border border-slate-200/80 p-3.5 space-y-2 min-w-0">
+            <div class="rounded-xl bg-slate-50/70 border border-slate-200/70 p-3.5 space-y-2 min-w-0">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="min-w-0">
                   <h4 class="font-bold text-sm text-slate-900 break-words">${escapeHtml(projName)}</h4>
@@ -1186,10 +1187,10 @@
         }).join('');
 
         return `
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-3 min-w-0">
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 space-y-3 min-w-0">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2 min-w-0">
-                <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold shrink-0">${escapeHtml(kw)}</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold shrink-0">${escapeHtml(kw)}</span>
                 <span class="text-xs font-semibold text-slate-500">${kwLogs.length}건 · ${getPeriodText(kwLogs)}</span>
               </div>
               <div class="flex items-center gap-3">

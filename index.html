@@ -41,11 +41,10 @@
           <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-600 text-white font-bold text-sm">CL</span>
           <span class="font-extrabold text-lg tracking-tight text-slate-900">CareerLog</span>
         </button>
-        <span id="sync-status-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">자동 동기화</span>
       </div>
 
       <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-3 leading-snug">
-        활동을 남기면 핵심 단어로 묶이고<br/>포트폴리오로 정리됩니다.
+        오늘의 기록을<br/>포트폴리오로.
       </h1>
       <p class="text-xs sm:text-sm text-slate-500 mt-1.5">
         계정으로 로그인해 기록을 안전하게 보관하세요.
@@ -86,7 +85,7 @@
 
         <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer select-none">
           <input type="checkbox" id="remember-id-checkbox" class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
-          <span>아이디 기억하기</span>
+          <span>이메일 기억하기</span>
         </label>
 
         <button type="submit" id="signin-submit-btn"
@@ -1531,12 +1530,6 @@
       document.getElementById('input-date').value = getTodayStr();
       syncLoginFormWithRememberedId();
       updateSignupButtonState();
-
-      const syncBadge = document.getElementById('sync-status-badge');
-      if (!isCloudConfigured) {
-        syncBadge.textContent = '로컬 모드';
-        syncBadge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700';
-      }
 
       // 비밀번호 찾기
       const forgotModal = document.getElementById('forgot-password-modal');
